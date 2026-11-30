@@ -69,7 +69,7 @@ a { color: inherit; }
 .hero__bar {
   --u: calc(100cqw / 1665);
   position: relative;
-  height: max(calc(92 * var(--u)), 56px);
+  height: max(calc(78 * var(--u)), 52px);
 }
 
 /* Illustration: one shared frame in reference pixels (1670 × 942) */
@@ -80,7 +80,7 @@ a { color: inherit; }
 .hh__stage {
   --u: calc(100cqw / 1670);
   position: relative;
-  height: calc(942 * var(--u));
+  height: calc(var(--hh-h, 942) * var(--u));
 }
 
 .hh__art {
@@ -102,7 +102,7 @@ a { color: inherit; }
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(905 * var(--u));
+  top: calc(var(--hh-cream, 905) * var(--u));
   bottom: calc(-20 * var(--u));
   background: var(--cream);
 }
@@ -126,7 +126,7 @@ a { color: inherit; }
   font-family: var(--font-nav);
   font-style: italic;
   font-weight: 600;
-  font-size: max(calc(44 * var(--u)), 17px);
+  font-size: max(calc(37 * var(--u)), 16px);
   line-height: 1.4;
   letter-spacing: 0.02em;
   color: var(--lavender);
@@ -190,8 +190,8 @@ a { color: inherit; }
 
 .social svg {
   display: block;
-  width: max(calc(54 * var(--u)), 24px);
-  height: max(calc(54 * var(--u)), 24px);
+  width: max(calc(45 * var(--u)), 22px);
+  height: max(calc(45 * var(--u)), 22px);
   fill: none;
   stroke: currentColor;
   stroke-width: 2.1;
