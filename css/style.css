@@ -1,17 +1,18 @@
 /* ==========================================================
    Madi Houge — Homepage
    ----------------------------------------------------------
-   The hero is laid out in "design units" (--u) taken from the
-   1665px-wide approved reference, so everything scales
-   proportionally with the screen width.
+   The hero artwork is laid out in reference pixels of
+   home/home/reference.png (1670 × 942) and scales as one piece
+   with the page width.
    ========================================================== */
 
 :root {
   /* Colors */
-  --plum: #5D1539;          /* hero background            */
+  --plum: #5A0122;          /* hero background (burgundy from home/home/reference.png) */
+  --cream: #FBF1E7;         /* clouds + page background below the hero */
   --plum-dark: #5B0E32;     /* introduction text          */
   --lavender: #E8E7F8;      /* navigation + icons         */
-  --white: #FFFFFF;         /* clouds + page background   */
+  --white: #FFFFFF;
 
   /* Fonts */
   --font-nav: "Mali", "Comic Sans MS", cursive;
@@ -37,7 +38,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--cream);   /* continues the cream clouds under the whole page */
   color: var(--plum-dark);
   overflow-x: clip;          /* never allow sideways scrolling */
 }
@@ -64,30 +65,55 @@ a { color: inherit; }
   overflow-x: clip;
 }
 
-.hero__stage {
-  /* Design frame (desktop + tablet) */
-  --frame: 1665;
-  --H: 726.5;                    /* stage height in design units */
-  --u: calc(100cqw / var(--frame));
-
-  --letter-top: 63;              /* houge-clean.svg has built-in top padding */
-  --letter-width: 1119;
-  --scene-top: 320;
-  --scene-width: 820;
-  --cloud-top: 464.5;
-  --cloud-height: 262;
-
+/* Navigation bar above the illustration */
+.hero__bar {
+  --u: calc(100cqw / 1665);
   position: relative;
-  height: calc(var(--H) * var(--u));
+  height: max(calc(92 * var(--u)), 56px);
+}
+
+/* Illustration: one shared frame in reference pixels (1670 × 942) */
+.hh { position: relative; }
+
+.hh__filters { position: absolute; width: 0; height: 0; }
+
+.hh__stage {
+  --u: calc(100cqw / 1670);
+  position: relative;
+  height: calc(942 * var(--u));
+}
+
+.hh__art {
+  position: absolute;
+  left: calc(var(--l) * var(--u));
+  top: calc(var(--t) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: auto;
+  transform-origin: calc(var(--ox) * var(--u)) calc(var(--oy) * var(--u));
+  transform: rotate(calc(var(--r, 0) * 1deg)) scaleX(var(--fx, 1));
+}
+
+.hh-clean-faint  { filter: url(#hh-clean-faint); }
+.hh-clean-strong { filter: url(#hh-clean-strong); }
+
+/* Cream under the bottom of the clouds, so they run straight into the page */
+.hh__cream {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(905 * var(--u));
+  bottom: calc(-20 * var(--u));
+  background: var(--cream);
 }
 
 /* ---------- Navigation ---------- */
 
 .nav {
   position: absolute;
-  top: calc(18 * var(--u));
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 5;
 }
 
@@ -152,7 +178,8 @@ a { color: inherit; }
 
 .social {
   position: absolute;
-  top: calc(20 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
   right: calc(28 * var(--u));
   display: flex;
   gap: calc(24 * var(--u));
@@ -174,95 +201,14 @@ a { color: inherit; }
 
 .social svg .fill { fill: currentColor; stroke: none; }
 
-/* ---------- Decorations ---------- */
-
-.decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.moon {
-  position: absolute;
-  left: calc(66 * var(--u));
-  top: calc(8 * var(--u));
-  width: calc(196 * var(--u));
-  height: auto;
-}
-
-/* Stars and dots are centered on (--x, --y), given in reference pixels.
-   Positions are percentages so they spread evenly at every size. */
-.star,
-.dot {
-  position: absolute;
-  left: calc(var(--x) / 1665 * 100%);
-  top: calc(var(--y) * var(--u));
-  transform: translate(-50%, -50%);
-}
-
-.star {
-  /* --s = visible height of the star; the PNG has transparent padding */
-  height: calc(var(--s) * 1.36 * var(--u));   /* ~15% smaller than the original sizes */
-  width: auto;
-  max-width: none;
-}
-
-.dot {
-  width: calc(var(--s) * 0.8 * var(--u));     /* 20% smaller than the original sizes */
-  height: calc(var(--s) * 0.8 * var(--u));
-  min-width: 3px;
-  min-height: 3px;
-  border-radius: 50%;
-  background: var(--white);
-}
-
-/* ---------- Lettering ---------- */
-
-.lettering {
-  position: absolute;
-  top: calc(var(--letter-top) * var(--u));
-  left: 0;
-  right: 0;
-  width: calc(var(--letter-width) * var(--u));
-  margin: 0 auto;
-  z-index: 2;
-}
-
-.lettering img { width: 100%; height: auto; }
-
-/* ---------- Clouds ---------- */
-
-.clouds {
-  position: absolute;
-  left: 0;
-  top: calc(var(--cloud-top) * var(--u));
-  width: 100%;
-  height: calc(var(--cloud-height) * var(--u));
-  display: block;
-  z-index: 3;
-}
-
-/* ---------- Main illustration ---------- */
-
-.scene {
-  position: absolute;
-  top: calc(var(--scene-top) * var(--u));
-  left: 0;
-  right: 0;
-  width: calc(var(--scene-width) * var(--u));
-  height: auto;
-  margin: 0 auto;
-  z-index: 4;
-}
-
 /* ==========================================================
    INTRODUCTION
    ========================================================== */
 
 .intro {
   position: relative;
-  background: var(--white);
-  padding: max(1.2vw, 16px) 20px 0;
+  background: var(--cream);
+  padding: max(2vw, 18px) 20px 0;   /* breathing room under the pencil */
   text-align: center;
 }
 
@@ -270,9 +216,9 @@ a { color: inherit; }
   margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: max(1.6vw, 15px);
+  font-size: max(1.42vw, 14px);
   line-height: 1.45;
-  color: var(--plum-dark);
+  color: var(--plum);
   -webkit-text-stroke: 0.018em currentColor;   /* matches the slightly heavier stroke in the reference */
 }
 
@@ -403,44 +349,19 @@ a { color: inherit; }
 
 /* Tablet: keep the desktop composition, slightly larger text */
 @media (max-width: 1024px) {
-  .intro__text { font-size: max(1.85vw, 15px); }
+  .intro__text { font-size: max(1.7vw, 14px); }
 }
 
-/* Mobile: taller hero frame so the artwork can be larger */
+/* Mobile: the illustration keeps its composition and scales down;
+   the nav bar uses fixed sizes so it stays tappable */
 @media (max-width: 640px) {
-  .hero__stage {
-    --frame: 1000;
-    --H: 754;
-    --letter-top: 133;
-    --letter-width: 871;
-    --scene-top: 347;
-    --scene-width: 814;
-    --cloud-top: 464;
-    --cloud-height: 290;
-  }
-
-  /* Clouds: slightly wider than the screen so the bumps keep their round shape */
-  .clouds { left: -10%; width: 120%; }
-
-  .star,
-  .dot { top: calc((95 + var(--y) * 0.488) * var(--u)); }   /* same spots as before, below the nav row */
-
-  .nav { top: 14px; }
   .nav__links { gap: 14px; }
   .nav__links a { font-size: 16px; }
-  .social { top: 16px; right: 12px; gap: 8px; }
+  .social { right: 12px; gap: 8px; }
   .social svg { width: 22px; height: 22px; }
 
-  .moon {
-    left: 4%;
-    top: calc(40 * var(--u));
-    width: calc(120 * var(--u));
-  }
-
-  .star { height: calc(var(--s) * 0.94 * var(--u)); }
-
-  .intro { padding-top: 22px; }
-  .intro__text { font-size: 14.5px; line-height: 1.7; }
+  .intro { padding-top: 18px; }
+  .intro__text { font-size: 14px; line-height: 1.7; }
   .intro__line { display: inline; }
 
   .gallery { grid-template-columns: minmax(0, 1fr); }
