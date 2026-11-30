@@ -72,30 +72,6 @@ a { color: inherit; }
   height: max(calc(92 * var(--u)), 56px);
 }
 
-/* Paper airplane in the top-left corner, opposite the social icons.
-   Sits over the nav bar and the very top of the illustration, clear of
-   the links and the lettering, and floats gently. */
-.hero__plane {
-  position: absolute;
-  z-index: 6;
-  left: calc(26 * var(--u));
-  top: calc(6 * var(--u));
-  width: calc(190 * var(--u));
-  height: auto;
-  max-width: none;
-  pointer-events: none;
-  animation: plane-float 6s ease-in-out infinite;
-}
-
-@keyframes plane-float {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50%      { transform: translate(calc(6 * var(--u)), calc(-7 * var(--u))) rotate(-2deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__plane { animation: none; }
-}
-
 /* Illustration: one shared frame in reference pixels (1670 × 942) */
 .hh { position: relative; }
 
@@ -381,7 +357,6 @@ a { color: inherit; }
 @media (max-width: 640px) {
   .nav__links { gap: 14px; }
   .nav__links a { font-size: 16px; }
-  .hero__plane { left: 8px; top: 3px; width: 72px; }
   .social { right: 12px; gap: 8px; }
   .social svg { width: 22px; height: 22px; }
 
