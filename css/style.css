@@ -69,18 +69,29 @@ a { color: inherit; }
 .hero__bar {
   --u: calc(100cqw / 1665);
   position: relative;
-  height: max(calc(92 * var(--u)), 56px);
+  height: max(calc(74 * var(--u)), 52px);
 }
 
-/* Illustration: one shared frame in reference pixels (1670 × 942) */
+/* Illustration: one shared frame in reference pixels (1670 × 942).
+   1 unit = the smaller of: the page width / 1670, or what still leaves
+   room for the nav bar and the two intro lines on screen. */
 .hh { position: relative; }
 
 .hh__filters { position: absolute; width: 0; height: 0; }
 
 .hh__stage {
-  --u: calc(100cqw / 1670);
+  --u: min(100cqw / 1670, (100svh - max(calc(74 * 100cqw / 1665), 52px) - 9.5rem) / 942);
   position: relative;
   height: calc(942 * var(--u));
+}
+
+.hh__frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(1670 * var(--u));
+  height: 100%;
+  transform: translateX(-50%);
 }
 
 .hh__art {
@@ -102,9 +113,14 @@ a { color: inherit; }
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(905 * var(--u));
+  top: calc(890 * var(--u));
   bottom: calc(-20 * var(--u));
   background: var(--cream);
+}
+
+/* Phones and tablets: always the full width */
+@media (max-width: 1024px) {
+  .hh__stage { --u: calc(100cqw / 1670); }
 }
 
 /* ---------- Navigation ---------- */
