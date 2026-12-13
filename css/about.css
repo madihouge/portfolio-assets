@@ -1,88 +1,278 @@
 /* ==========================================================
    Madi Houge — About page
-   Recreates about/about - hero.png. Header styles come from
-   work.css; this file switches them to the dark About colors
-   and lays out the hero artwork.
+   Laid out from about/about - reference.png (1536px wide).
+   The header, cream background and nav hover come from
+   css/work.css, so they match the Work page exactly.
+
+   Desktop: every position below is in pixels of the 1536px
+   reference (--u) and scales with the window.
    ========================================================== */
 
 .page-about {
-  --about-bg: #3E0016;       /* dark maroon from the reference */
-  --about-ink: #230710;      /* bubble text */
-  --cream: #FEF7E5;
-  background: var(--about-bg);
+  --u: calc(min(100vw, 1680px) / 1536);
+  /* Homepage hero colours */
+  --about-plum: #301C3D;
+  --about-cream: #F8EDE6;
+  --about-pink: #E9A0B5;
+  --ink: var(--about-cream);    /* body text + section headings */
+  --line: var(--about-pink);    /* connector lines + dots */
 }
 
-/* ---------- Header on the dark page ---------- */
+/* ---------- Dark plum page (header from work.css, recoloured) ---------- */
 
-.page-about .nav__links a { color: var(--cream); }
-.page-about .nav__links a::before { background: var(--cream); }   /* wonky square */
+body.page-about { background: var(--about-plum); }
+.page-about :focus-visible { outline-color: var(--about-cream); }
+
+.page-about .nav__links a { color: var(--about-cream); }
+.page-about .nav__links a::before { background: var(--about-cream); }
 .page-about .nav__links a:hover,
 .page-about .nav__links a:focus-visible,
-.page-about .nav__links a[aria-current="page"] { color: var(--about-bg); }
+.page-about .nav__links a[aria-current="page"] { color: var(--about-plum); }
 
-.page-about .social a { color: var(--cream); }
-.page-about .social .box  { fill: var(--cream); }
-.page-about .social .line { stroke: var(--about-bg); }
-.page-about .social .dot  { fill: var(--about-bg); }
+.page-about .social a     { color: var(--about-cream); }
+.page-about .social .box  { fill: var(--about-cream); }
+.page-about .social .line { stroke: var(--about-plum); }
+.page-about .social .dot  { fill: var(--about-plum); }
 
-.page-about :focus-visible { outline-color: var(--cream); }
-
-/* ---------- Hero stage ----------
-   1 design unit (--u) = 1px of the 1665px-wide reference. */
+/* Logo in cream: the rocket artwork is used as a mask over a cream fill
+   (the image's own dark pixels are moved out of view). */
+.page-about .logo img {
+  background-color: var(--about-cream);
+  -webkit-mask: var(--logo-src) 0 0 / 100% 100% no-repeat;
+          mask: var(--logo-src) 0 0 / 100% 100% no-repeat;
+  object-position: -99999px 0;
+}
 
 .about {
-  container-type: inline-size;
-  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
 }
 
-/* The artwork (x 100–1560 of the reference's 1665 frame) is scaled so it
-   reaches the edges of the page; the frame overhangs and is clipped. */
-.about__stage {
-  --u: calc(100cqw / 1460);
-  position: relative;
-  width: calc(1665 * var(--u));
-  margin-left: calc(-100 * var(--u));
-  height: calc(750 * var(--u));
+.about img { display: block; width: 100%; height: auto; max-width: none; }
+
+/* Section headings: uppercase with wide letter spacing */
+.about__heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  /* Comfortaa stops at 700, so a hairline stroke adds a little weight */
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+  color: var(--ink);
 }
 
-.art {
-  position: absolute;
-  left: calc(var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
-  width: calc(var(--w) * var(--u));
-  max-width: none;
+/* "What I do": the heading text sits on a gentle arch. The SVG is
+   300 x 60 units at 22 units per em, so its text matches the heading size. */
+.about__heading--what svg {
+  display: block;
+  width: calc(300em / 22);
   height: auto;
-  transform: rotate(calc(var(--r, 0) * 1deg));   /* slight tilt where the reference has one */
+  overflow: visible;
+}
+.about__heading--what text {
+  font-size: 22px;                       /* = 1em of the heading */
+  letter-spacing: 0.3em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.77px;                  /* same added weight as the other headings */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0;
 }
 
-/* Red ribbon: same 1665 × 944 frame as the reference, behind all artwork */
-.ribbon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: calc(944 * var(--u));
-  pointer-events: none;
+/* ---------- Left ---------- */
+
+.about__hello { margin: 0; }
+
+.about__intro {
+  margin: 0;
+  letter-spacing: 0.02em;
 }
 
-/* Photo in a circle: centered at (820, 391), 468 across incl. outline */
-.portrait {
-  position: absolute;
-  left: calc(590 * var(--u));
-  top: calc(161 * var(--u));
-  width: calc(460 * var(--u));
-  height: calc(460 * var(--u));
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 0 0 0 calc(4 * var(--u)) var(--about-ink);
-  background: #8a8580;
+.about__pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;  /* left-aligned list */
+}
+.about__pills li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* Bullet: the yellow four-point star (about/yellow-star.svg) */
+.about__pills li::before {
+  content: "";
+  flex: none;
+  width: 0.94em;
+  height: 1em;           /* the star's own 150 x 160 proportions */
+  background: url("../about/yellow-star.svg") center / contain no-repeat;
 }
 
-.portrait img {
-  filter: grayscale(100%);   /* only the photo is black and white */
-  position: absolute;
-  left: -37.5%;     /* framed to match the reference: face centered, head to shoulders */
-  top: -19.5%;
-  width: 160%;
-  max-width: none;
-  height: auto;
+/* ==========================================================
+   DESKTOP (1100px and up): the reference composition
+   ========================================================== */
+
+@media (min-width: 1100px) {
+  .about__stage {
+    position: relative;
+    width: calc(1536 * var(--u));
+    height: calc(940 * var(--u));
+    margin: calc(6 * var(--u)) auto 0;
+  }
+  .about__stage > * { position: absolute; margin: 0; }
+  .about { --heading-size: calc(22 * var(--u)); }   /* every section heading */
+
+  /* Left column */
+  .about__left {
+    left: calc(92 * var(--u));
+    top: calc(14 * var(--u));
+    width: calc(500 * var(--u));
+  }
+  .about__hello { width: calc(440 * var(--u)); }
+  .about__intro {
+    width: calc(470 * var(--u));
+    margin: calc(4 * var(--u)) 0 0 calc(26 * var(--u));
+    font-size: calc(22 * var(--u));
+    font-weight: 600;
+    line-height: calc(31 * var(--u));
+  }
+  .about__heading--outside {
+    margin: calc(64 * var(--u)) 0 0 calc(30 * var(--u));   /* section sits 28px lower */
+    font-size: var(--heading-size);
+  }
+  .about__pills {
+    margin: calc(24 * var(--u)) 0 0 calc(26 * var(--u));   /* lines up with the introduction */
+    gap: calc(16 * var(--u));
+  }
+  .about__pills li { font-size: calc(21 * var(--u)); }
+
+  /* Centre: the character (height fixed, width from her own proportions) */
+  .about__me {
+    left: calc(736 * var(--u));
+    top: calc(-11 * var(--u));
+    height: calc(668 * var(--u));
+    transform: translateX(-50%);
+  }
+  .about__me img { width: auto; height: 100%; }
+
+  /* Right: what I do (heading is live text where the drawn one was) */
+  .about__what {
+    left: calc(950 * var(--u));
+    top: calc(2 * var(--u));
+    width: calc(468 * var(--u));
+  }
+  .about__heading--what {
+    position: absolute;
+    font-size: var(--heading-size);
+    left: calc(45 * var(--u));     /* arch sits over the pink Branding shape */
+    top: calc(-4.5 * var(--u));
+  }
+
+  /* Right: tools (heading and artwork placed on the stage) */
+  .about__stage > .about__tools { position: static; }
+  .about__heading--tools {
+    position: absolute;
+    left: calc(1078 * var(--u));
+    top: calc(372 * var(--u));
+    font-size: var(--heading-size);
+  }
+  .about__tool-list .tool { position: absolute; }
+  /* Software artwork: widths set so each badge reads at the same height
+     (~66px); their own tilts are untouched. */
+  .tool--ai { left: calc(1041 * var(--u)); top: calc(416 * var(--u)); width: calc(102.8 * var(--u)); }
+  .tool--ps { left: calc(1138 * var(--u)); top: calc(415 * var(--u)); width: calc(117.1 * var(--u)); }
+  .tool--id { left: calc(1237 * var(--u)); top: calc(416 * var(--u)); width: calc(113.5 * var(--u)); }
+  .tool--lr { left: calc(983 * var(--u));  top: calc(499 * var(--u)); width: calc(114.5 * var(--u)); }
+  .tool--pc { left: calc(1098 * var(--u)); top: calc(512 * var(--u)); width: calc(153 * var(--u)); }
+  .tool--cv { left: calc(1249 * var(--u)); top: calc(492.5 * var(--u)); width: calc(151.8 * var(--u)); }
+
+  /* Connector lines: one SVG over the stage, in its 1536 x 940 coordinates */
+  .about__lines {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .about__lines-paths { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .about__lines-dots  { fill: var(--line); }
+
+  /* Bottom: both boxes the same height, side by side */
+  .about__boxes {
+    left: calc(70 * var(--u));
+    top: calc(664 * var(--u));
+    display: flex;
+    gap: calc(14 * var(--u));
+  }
+  .about__box--skills { width: calc(723 * var(--u)); }
+  .about__box--how    { width: calc(659 * var(--u)); }
+}
+
+/* ==========================================================
+   TABLET + MOBILE (below 1100px): one centred column
+   ========================================================== */
+
+@media (max-width: 1099.98px) {
+  .about__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 24px 56px;
+    text-align: center;
+  }
+  .about__lines { display: none; }
+
+  .about__left { display: contents; }
+  .about__hello { width: min(420px, 88%); }
+  .about__intro {
+    max-width: 30em;
+    margin-top: 16px;
+    font-size: clamp(16px, 2.3vw, 19px);
+    line-height: 1.55;
+  }
+
+  .about__me { order: 2; margin: 32px 0 8px; }
+  .about__me img { width: auto; height: clamp(380px, 62vw, 560px); }
+
+  .about__what { order: 3; width: min(440px, 92%); margin-top: 24px; }
+  .about__heading--what { margin-bottom: 8px; }
+  .about__heading--what svg { margin: 0 auto; }
+
+  .about__tools { order: 4; margin-top: 40px; }
+  .about__heading { font-size: clamp(16px, 2.2vw, 20px); }
+  .about__tool-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px 10px;
+    width: min(460px, 100%);
+    margin: 18px auto 0;
+    align-items: center;
+  }
+  .tool { grid-column: span 2; }
+
+  .about__heading--outside { order: 5; margin-top: 44px; }
+  .about__pills { order: 6; gap: 12px; margin-top: 20px; }
+  .about__pills li { font-size: clamp(15px, 2.1vw, 18px); }
+
+  .about__boxes {
+    order: 7;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__stage { padding-left: 12px; padding-right: 12px; }
 }

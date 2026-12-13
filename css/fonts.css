@@ -1,0 +1,68 @@
+/* ==========================================================
+   Madi Houge — Typography
+   One place for the site's fonts. Every page loads this file
+   first; the page styles only refer to these variables, so a
+   font can be swapped here without touching anything else.
+   (Fonts come from Google Fonts — see the <link> in each page.)
+
+   Comfortaa for all text, in three weights:
+     Medium   (500) — introduction, paragraphs, body text
+     SemiBold (600) — secondary headings and smaller labels
+     Bold     (700) — project titles, section headings,
+                      buttons and thumbnail hover labels
+   Outfit stays on the navigation links only.
+   The custom "Madi Houge" lettering is artwork, not a font.
+   ========================================================== */
+
+:root {
+  /* Families */
+  --font-text: "Comfortaa", "Varela Round", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-text);
+  --font-body: var(--font-text);
+
+  /* Hierarchy */
+  --weight-heading: 700;   /* section headings              */
+  --font-title: var(--font-text);
+  --weight-title: 700;     /* project titles                */
+  --font-sub: var(--font-text);
+  --weight-sub: 600;       /* secondary headings, details   */
+  --font-label: var(--font-text);
+  --weight-label: 700;     /* buttons, thumbnail labels     */
+
+  /* Navigation (unchanged) */
+  --font-nav: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --weight-nav: 500;
+
+  /* Body */
+  --weight-body: 500;
+  --tracking-body: 0.1px;  /* Comfortaa is already open; a touch of air */
+
+  /* Homepage introduction */
+  --font-script: var(--font-text);
+  --weight-script: 500;
+  --style-script: normal;
+  --size-script: 23.5;     /* size at the 1665px reference width; scales with the page */
+  --tracking-script: 0.2px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  letter-spacing: var(--tracking-body);
+}
+
+/* Section headings and buttons */
+h2,
+.page-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+}
+
+button,
+.button {
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+}
+
+/* Navigation keeps Outfit's own spacing */
+.nav__links a { letter-spacing: normal; }
