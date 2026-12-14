@@ -20,7 +20,7 @@
   --gallery-radius: 16px;
   --gallery-margin: clamp(8px, 1.5vw, 25px);
 
-  /* Logo: global/rocket.png is 1536 × 1024 with transparent padding.
+  /* Logo: global/web/rocket-outline.png (1536 × 1024 layout) has transparent padding.
      The box below shows its drawn area (x 128–1375, y 24–988). */
   --logo-h: clamp(72px, 7.6vw, 128px);
 }
@@ -86,6 +86,16 @@ a { color: inherit; }
   height: calc(1024 * var(--s));
   max-width: none;
   margin: calc(-24 * var(--s)) 0 0 calc(-128 * var(--s));
+}
+
+/* The outline artwork is used as a mask, so its colour comes from here:
+   dark on the cream pages (About/Contact override it with cream). */
+.logo img {
+  --logo-src: url("../global/web/rocket-outline.png");
+  background-color: #261204;
+  -webkit-mask: var(--logo-src) 0 0 / 100% 100% no-repeat;
+          mask: var(--logo-src) 0 0 / 100% 100% no-repeat;
+  object-position: -99999px 0;
 }
 
 .nav__links {
