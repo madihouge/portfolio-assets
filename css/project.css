@@ -117,7 +117,37 @@
 
 .info__meta div + div { margin-top: 0.85em; }
 
-.info__meta dt { font-family: var(--font-sub); font-weight: var(--weight-sub); }
+.info__meta dt { font-family: var(--font-sub); font-weight: var(--weight-title); }   /* category and Project Deliverables: bold */
+
+/* Comfortaa's heaviest weight is 700; an outline in the text colour makes
+   the headings read bolder without changing the layout: stronger on the
+   project title, lighter on the category and Project Deliverables. */
+.info__title,
+.info__meta dt {
+  -webkit-text-stroke: 0.025em currentColor;
+  paint-order: stroke fill;
+}
+.info__title { -webkit-text-stroke-width: 0.05em; }
+
+/* Coloured words: one soft palette shared by every project page.
+   Each page mixes it differently with classes,
+   e.g. class="info__accent info__accent--rose".
+   Text colour only (no backgrounds or underlines), in semibold. */
+.info {
+  --c-lavender:   #8963BA;
+  --c-rose:       #B65380;
+  --c-cornflower: #5278B5;
+  --c-sage:       #527D69;
+  --c-coral:      #B85F65;
+  --c-orchid:     #A05BA6;
+}
+.info__accent { font-weight: var(--weight-sub); }   /* semibold */
+.info__accent--lavender   { color: var(--c-lavender); }
+.info__accent--rose       { color: var(--c-rose); }
+.info__accent--cornflower { color: var(--c-cornflower); }
+.info__accent--sage       { color: var(--c-sage); }
+.info__accent--coral      { color: var(--c-coral); }
+.info__accent--orchid     { color: var(--c-orchid); }
 
 /* ==========================================================
    RESPONSIVE
