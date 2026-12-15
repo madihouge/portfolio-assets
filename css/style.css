@@ -116,6 +116,13 @@ a { color: inherit; }
 /* star-swoosh.png holds a squiggle and a star: the squiggle is pink, the star butter */
 .hh-swoosh-only { clip-path: polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 82.36% 58.68%, 82.29% 60.37%, 78.43% 79.57%, 78.00% 80.49%, 69.21% 90.32%, 68.36% 90.02%, 59.43% 79.11%, 55.64% 60.22%, 55.64% 59.29%, 59.43% 39.78%, 69.14% 29.65%, 78.21% 39.17%, 78.71% 40.09%, 82.36% 58.68%, 0% 0%); }
 .hh-swoosh-star { clip-path: polygon(82.36% 58.68%, 82.29% 60.37%, 78.43% 79.57%, 78.00% 80.49%, 69.21% 90.32%, 68.36% 90.02%, 59.43% 79.11%, 55.64% 60.22%, 55.64% 59.29%, 59.43% 39.78%, 69.14% 29.65%, 78.21% 39.17%, 78.71% 40.09%); }
+/* the butter star in the flourish is drawn 20% smaller, scaled about its own centre (69%, 60%) */
+.hh-swoosh-star {
+  transform: rotate(calc(var(--r, 0) * 1deg))
+             translate(calc(69% - var(--ox) * var(--u)), calc(60% - var(--oy) * var(--u)))
+             scale(0.8)
+             translate(calc(var(--ox) * var(--u) - 69%), calc(var(--oy) * var(--u) - 60%));
+}
 
 /* Background dots: white-dot.svg, centred on (--x, --y), --d across */
 .hh__dot {
