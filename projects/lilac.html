@@ -8,21 +8,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Outfit:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Shared typography (font variables) -->
+  <link rel="stylesheet" href="../css/fonts.css">
 
   <!-- Shared header styles from the Work page, then project-page styles -->
   <link rel="stylesheet" href="../css/work.css">
   <link rel="stylesheet" href="../css/project.css">
-  <!-- This page only: its longer description makes the info box taller than the
-       collection photo on mid-size screens, so stack them a little earlier
-       (other project pages stack below 1200px) to keep every product in view. -->
-  <style>
-    @media (max-width: 1340px) {
-      .row--intro { grid-template-columns: minmax(0, 1fr); }
-      .row--intro .panel--hero { min-height: 0; aspect-ratio: 1535 / 1024; }
-      .info > * { max-width: 62ch; }
-    }
-  </style>
 </head>
 <body>
 
@@ -36,6 +29,7 @@
 
     <nav class="nav" aria-label="Main">
       <ul class="nav__links">
+        <li><a href="../index.html">home</a></li>
         <li><a href="../work.html" aria-current="page">work</a></li>
         <li><a href="../about.html">about</a></li>
         <li><a href="../contact.html">contact</a></li>
@@ -67,23 +61,22 @@
 
     <!-- Row 1: information + complete collection -->
     <div class="row row--intro">
-      <article class="info info--large organic">
+      <article class="info organic">
         <h1 class="info__title">Lilac Beauty</h1>
-        <p class="info__year">Packaging Design</p>
 
         <div class="info__body">
-          <p>Lilac Beauty is a beauty and body care packaging concept inspired by femininity, botanical details, and the everyday ritual of self-care. The design combines a soft lavender color palette, delicate floral illustrations, elegant serif typography, and flowing script lettering to create a refined yet approachable aesthetic.</p>
-          <p>The packaging system carries these elements across retail bags, gift boxes, tissue paper, and body care products, creating a cohesive experience from the storefront to the unboxing. Each detail is designed to reflect softness, elegance, and the brand's message of self-worth.</p>
+          <p>Lilac Beauty is a body care packaging project inspired by femininity, botanical details, and the ritual of self-care. The design combines a soft lavender palette, delicate floral illustrations, and elegant typography.</p>
+          <p>The packaging system extends across retail bags, gift boxes, tissue paper, and body care products, creating a cohesive experience from storefront to unboxing that reflects softness and elegance.</p>
         </div>
 
         <dl class="info__meta">
           <div>
-            <dt>Project scope</dt>
-            <dd>Packaging Design • Product Label Design • Pattern Design • Illustration</dd>
+            <dt>Packaging Design</dt>
+            <dd>Madi Houge</dd>
           </div>
           <div>
-            <dt>Design</dt>
-            <dd>Madi Houge</dd>
+            <dt>Project Deliverables</dt>
+            <dd>Packaging design, product label design, typography, botanical illustration, and pattern design.</dd>
           </div>
         </dl>
       </article>

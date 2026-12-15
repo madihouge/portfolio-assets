@@ -5,12 +5,12 @@
 
 :root {
   --cream: #FEF7E5;          /* page background            */
-  --plum: #670824;           /* nav text, pill, icons      */
+  --plum: #301C3D;           /* nav text, pill, icons (midnight plum) */
 
-  --font-ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
-  --font-label: "Mali", "Comic Sans MS", cursive;   /* same as homepage labels */
+  /* Fonts: see css/fonts.css */
+  --font-ui: var(--font-body);
   --gold: #FFC336;                                  /* label (from star.png)    */
-  --plum-dark: #5B0E32;                             /* label text               */
+  --plum-dark: var(--plum);                         /* label text               */
   --hover-fade: 250ms;
 
   --side: clamp(14px, 2.35vw, 40px);   /* header side margin */
@@ -109,7 +109,8 @@ a { color: inherit; }
   padding: 0.2em 0.55em 0.25em;
   border: 2.5px solid transparent;
   border-radius: 999px;
-  font-weight: 700;
+  font-family: var(--font-nav);
+  font-weight: var(--weight-nav);
   font-size: clamp(17px, 1.45vw, 24px);
   line-height: 1.2;
   text-decoration: none;
@@ -226,8 +227,7 @@ a { color: inherit; }
   background: var(--label-bg, var(--gold));   /* each project sets its own color */
   color: var(--plum-dark);
   font-family: var(--font-label);
-  font-style: italic;
-  font-weight: 600;
+  font-weight: var(--weight-label);
   font-size: clamp(13px, 1.05vw, 16px);
   line-height: 1.2;
   text-align: center;

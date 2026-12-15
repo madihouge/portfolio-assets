@@ -2,26 +2,25 @@
    Madi Houge — Homepage
    ----------------------------------------------------------
    The hero artwork is laid out in reference pixels of
-   home/home/reference.png (1670 × 942) and scales as one piece
+   home/home/reference.png (1665px wide) and scales as one piece
    with the page width.
    ========================================================== */
 
 :root {
   /* Colors */
-  --plum: #5A0122;          /* hero background (burgundy from home/home/reference.png) */
-  --cream: #FBF1E7;         /* clouds + page background below the hero */
-  --plum-dark: #5B0E32;     /* introduction text          */
+  --plum: #301C3D;          /* hero background (midnight plum) */
+  --cream: #F8EDE6;         /* page background: the clouds' cream (cloud.svg fill) */
+  --plum-dark: var(--plum);  /* page text + label text (midnight plum) */
+  --intro-ink: var(--plum); /* intro text + scroll arrow match the hero */
   --lavender: #E8E7F8;      /* navigation + icons         */
   --white: #FFFFFF;
 
-  /* Fonts */
-  --font-nav: "Mali", "Comic Sans MS", cursive;
-  --font-script: "Playwrite NZ", "Brush Script MT", cursive;
+  /* Fonts: see css/fonts.css */
 
   /* Gallery */
-  --gallery-gap: 8px;
+  --gallery-gap: max(calc(9 * 100vw / 1665), 8px);
   --gallery-radius: 16px;
-  --gallery-margin: clamp(8px, 1.5vw, 25px);   /* nearly edge to edge */
+  --gallery-margin: max(calc(12 * 100vw / 1665), 8px);   /* nearly edge to edge */
   --gold: #FFC336;          /* project labels (from star.png)  */
   --hover-fade: 250ms;      /* thumbnail crossfade             */
 }
@@ -38,7 +37,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--cream);   /* continues the cream clouds under the whole page */
+  background: var(--cream);   /* cream page below the hero */
   color: var(--plum-dark);
   overflow-x: clip;          /* never allow sideways scrolling */
 }
@@ -57,34 +56,42 @@ a { color: inherit; }
 
 /* ==========================================================
    HERO
+   Everything is laid out in pixels of the 1665px-wide reference
+   (--u) and scales with the page width.
    ========================================================== */
 
 .hero {
-  background: var(--plum);
-  container-type: inline-size;   /* enables cqw units below */
-  overflow-x: clip;
-}
-
-/* Navigation bar above the illustration */
-.hero__bar {
   --u: calc(100cqw / 1665);
   position: relative;
-  height: max(calc(78 * var(--u)), 52px);
+  background: var(--plum);
+  container-type: inline-size;   /* enables cqw units */
 }
 
-/* Illustration: one shared frame in reference pixels (1670 × 942) */
+/* Navigation row, centred 46px from the top, over the illustration */
+.hero__bar {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(calc(92 * var(--u)), 44px);
+}
+
 .hh { position: relative; }
 
 .hh__filters { position: absolute; width: 0; height: 0; }
 
+/* Burgundy section: 598px tall at 1665px; the cream page starts below it */
 .hh__stage {
-  --u: calc(100cqw / 1670);
   position: relative;
-  height: calc(var(--hh-h, 942) * var(--u));
+  height: calc(598 * var(--u));
+  overflow-x: clip;             /* nothing spills sideways */
+  overflow-y: visible;          /* the pencil may rest just past the bottom edge */
 }
 
 .hh__art {
   position: absolute;
+  z-index: 1;
   left: calc(var(--l) * var(--u));
   top: calc(var(--t) * var(--u));
   width: calc(var(--w) * var(--u));
@@ -94,17 +101,63 @@ a { color: inherit; }
   transform: rotate(calc(var(--r, 0) * 1deg)) scaleX(var(--fx, 1));
 }
 
+.hh__letters { z-index: 3; }  /* lettering in front of the decorations */
+.hh__girl { z-index: 4; }     /* girl and pencil in front of everything */
+
 .hh-clean-faint  { filter: url(#hh-clean-faint); }
 .hh-clean-strong { filter: url(#hh-clean-strong); }
 
-/* Cream under the bottom of the clouds, so they run straight into the page */
-.hh__cream {
+/* Softer palette for the decorations (pencil and backpack keep their yellow) */
+.hh-pink        { filter: url(#hh-pink); }         /* squiggles and accent marks: dusty pink */
+.hh-butter      { filter: url(#hh-butter); }
+.hh-star-cream  { filter: url(#hh-star-cream); }   /* stars alternate warm cream ... */
+.hh-star-white  { filter: url(#hh-star-white); }   /* the star in the loop of the g */
+.hh-star-butter { filter: url(#hh-star-butter); }  /* ... and soft butter yellow */
+/* star-swoosh.png holds a squiggle and a star: the squiggle is pink, the star butter */
+.hh-swoosh-only { clip-path: polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 82.36% 58.68%, 82.29% 60.37%, 78.43% 79.57%, 78.00% 80.49%, 69.21% 90.32%, 68.36% 90.02%, 59.43% 79.11%, 55.64% 60.22%, 55.64% 59.29%, 59.43% 39.78%, 69.14% 29.65%, 78.21% 39.17%, 78.71% 40.09%, 82.36% 58.68%, 0% 0%); }
+.hh-swoosh-star { clip-path: polygon(82.36% 58.68%, 82.29% 60.37%, 78.43% 79.57%, 78.00% 80.49%, 69.21% 90.32%, 68.36% 90.02%, 59.43% 79.11%, 55.64% 60.22%, 55.64% 59.29%, 59.43% 39.78%, 69.14% 29.65%, 78.21% 39.17%, 78.71% 40.09%); }
+
+/* Background dots: white-dot.svg, centred on (--x, --y), --d across */
+.hh__dot {
   position: absolute;
+  z-index: 1;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: max(calc(var(--d) * var(--u)), 1.5px);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Solid butter-yellow dots (in place of the smallest yellow stars) */
+.hh__dot--yellow {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #F5D78E;
+}
+
+/* Clouds: cloud.svg across the full width (height follows its own
+   proportions), set low: the window starts at the top of the clouds (--t)
+   and ends at the bottom of the hero. The flat base meets the cream page,
+   which uses the same colour as the clouds. */
+.hh__clouds {
+  position: absolute;
+  z-index: 2;                   /* behind the lettering and the pencil */
   left: 0;
   right: 0;
-  top: calc(var(--hh-cream, 905) * var(--u));
-  bottom: calc(-20 * var(--u));
-  background: var(--cream);
+  top: calc(var(--t) * var(--u));
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hh__clouds img {
+  position: absolute;
+  left: calc(var(--l) * var(--u));
+  top: calc(var(--t) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: auto;
 }
 
 /* ---------- Navigation ---------- */
@@ -119,16 +172,15 @@ a { color: inherit; }
 
 .nav__links {
   display: flex;
-  gap: calc(78 * var(--u));
+  gap: calc(46 * var(--u));
 }
 
 .nav__links a {
   font-family: var(--font-nav);
-  font-style: italic;
-  font-weight: 600;
-  font-size: max(calc(37 * var(--u)), 16px);
+  font-weight: var(--weight-nav);
+  font-size: max(calc(29.5 * var(--u)), 16px);
   line-height: 1.4;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--lavender);
   text-decoration: none;
 }
@@ -180,9 +232,9 @@ a { color: inherit; }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  right: calc(28 * var(--u));
+  right: calc(36 * var(--u));
   display: flex;
-  gap: calc(24 * var(--u));
+  gap: calc(25 * var(--u));
   z-index: 5;
 }
 
@@ -190,8 +242,8 @@ a { color: inherit; }
 
 .social svg {
   display: block;
-  width: max(calc(45 * var(--u)), 22px);
-  height: max(calc(45 * var(--u)), 22px);
+  width: max(calc(36 * var(--u)), 20px);
+  height: max(calc(36 * var(--u)), 20px);
   fill: none;
   stroke: currentColor;
   stroke-width: 2.1;
@@ -208,34 +260,40 @@ a { color: inherit; }
 .intro {
   position: relative;
   background: var(--cream);
-  padding: max(2vw, 18px) 20px 0;   /* breathing room under the pencil */
+  padding: max(calc(36 * 100vw / 1665), 20px) 20px 0;   /* breathing room below the pencil: text starts ~640px from the top at 1665px */
   text-align: center;
 }
 
 .intro__text {
   margin: 0;
   font-family: var(--font-script);
-  font-weight: 400;
-  font-size: max(1.42vw, 14px);
-  line-height: 1.45;
-  color: var(--plum);
-  -webkit-text-stroke: 0.018em currentColor;   /* matches the slightly heavier stroke in the reference */
+  font-weight: var(--weight-script);
+  font-style: var(--style-script);
+  font-size: max(calc(var(--size-script) * 100vw / 1665), 15.8px);
+  letter-spacing: var(--tracking-script);
+  --lh: max(calc(1.22 * max(calc(29 * 100vw / 1665), 16px)), 1.5em);   /* comfortable gap between the two lines */
+  line-height: var(--lh);
+  padding-bottom: max(calc(0.15 * max(calc(29 * 100vw / 1665), 16px)), 10px);   /* room between the intro and the project thumbnails */
+  color: var(--intro-ink);
 }
 
 .intro__line { display: block; }
 
 .intro__arrow {
+  font-size: max(calc(31.9 * 100vw / 1665), 17.6px);   /* arrow scales with the intro text */
+  font-style: normal;
   display: inline-block;
-  vertical-align: middle;
-  margin-left: 0.15em;
+  margin-left: 0.26em;          /* sits close to "work." so it reads as part of the sentence */
   margin-top: 0.55em;
+  vertical-align: top;          /* sits on the second line without pushing it down */
 }
 
 .intro__arrow img {
-  width: 2.9em;
+  width: 2.4em;
   max-width: none;
   height: auto;
   margin: -0.55em -0.6em -0.55em -0.55em;   /* trims the PNG's transparent padding */
+  filter: url(#intro-ink);   /* arrow.png drawn in the intro colour */
 }
 
 /* ==========================================================
@@ -246,7 +304,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gallery-gap);
-  padding: max(2.7vw, 28px) var(--gallery-margin) var(--gallery-margin);
+  padding: max(calc(36 * 100vw / 1665), 16px) var(--gallery-margin) var(--gallery-margin);   /* grid starts ~738px at 1665px */
   scroll-margin-top: 0;
 }
 
@@ -294,9 +352,8 @@ a { color: inherit; }
   border-radius: 10px;          /* rounded rectangle, not a pill */
   background: var(--label-bg, var(--gold));   /* each project sets its own color */
   color: var(--plum-dark);
-  font-family: var(--font-nav);
-  font-style: italic;
-  font-weight: 600;
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
   font-size: clamp(13px, 1.05vw, 16px);
   line-height: 1.2;
   text-align: center;
@@ -347,11 +404,6 @@ a { color: inherit; }
    RESPONSIVE
    ========================================================== */
 
-/* Tablet: keep the desktop composition, slightly larger text */
-@media (max-width: 1024px) {
-  .intro__text { font-size: max(1.7vw, 14px); }
-}
-
 /* Mobile: the illustration keeps its composition and scales down;
    the nav bar uses fixed sizes so it stays tappable */
 @media (max-width: 640px) {
@@ -360,8 +412,9 @@ a { color: inherit; }
   .social { right: 12px; gap: 8px; }
   .social svg { width: 22px; height: 22px; }
 
-  .intro { padding-top: 18px; }
-  .intro__text { font-size: 14px; line-height: 1.7; }
+  .intro { padding-top: 28px; }
+  .intro__text { font-size: 14.9px; line-height: 26.5px; padding-bottom: 6px; }
+  .intro__arrow { font-size: 15.5px; }
   .intro__line { display: inline; }
 
   .gallery { grid-template-columns: minmax(0, 1fr); }

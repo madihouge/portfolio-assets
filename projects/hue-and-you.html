@@ -8,29 +8,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Outfit:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Shared typography (font variables) -->
+  <link rel="stylesheet" href="../css/fonts.css">
 
   <!-- Shared header styles from the Work page, then project-page styles -->
   <link rel="stylesheet" href="../css/work.css">
   <link rel="stylesheet" href="../css/project.css">
-  <!-- This page only: the main photo is very wide (2:1) and the description is long,
-       so the gallery is two columns that end level: the information box with photos
-       beneath it on the left, the main photo with photos beneath it on the right. -->
-  <style>
-    .cols { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: var(--p-gap); }
-    .col { display: flex; flex-direction: column; gap: var(--p-gap); min-width: 0; }
-    .col .panel--hero { aspect-ratio: 2 / 1; min-height: 0; }
-    /* The two columns end level: the sticker collage (a repeating pattern) stretches
-       to close any small leftover gap; the main photo only if the right side is short. */
-    .col--left .panel--fill { flex: 1 0 auto; }
-    .col--right .panel--hero { flex: 1 0 auto; }
-    /* Tablets and phones: one column, sticker collage moved to the end */
-    @media (max-width: 1199px) {
-      .cols { grid-template-columns: minmax(0, 1fr); }
-      .col { display: contents; }
-      .col--left .panel--fill { order: 1; flex: none; }
-    }
-  </style>
 </head>
 <body>
 
@@ -44,6 +29,7 @@
 
     <nav class="nav" aria-label="Main">
       <ul class="nav__links">
+        <li><a href="../index.html">home</a></li>
         <li><a href="../work.html" aria-current="page">work</a></li>
         <li><a href="../about.html">about</a></li>
         <li><a href="../contact.html">contact</a></li>
@@ -73,57 +59,54 @@
        ========================================================= -->
   <main class="project">
 
-    <div class="cols">
-      <!-- Left: information box, photos beneath -->
-      <div class="col col--left">
-        <article class="info info--large organic">
-          <h1 class="info__title">Hue &amp; You</h1>
-          <p class="info__year">Branding &amp; Social Media</p>
+    <!-- Row 1: information + main photo -->
+    <div class="row row--intro">
+      <article class="info organic">
+        <h1 class="info__title">Hue &amp; You</h1>
 
-          <div class="info__body">
-            <p>Hue &amp; You is a coloring book brand centered around creativity, mindfulness, and finding joy in everyday moments. The visual identity combines playful typography, soft purple tones, organic shapes, and an expressive mascot to create a welcoming and approachable personality.</p>
-            <p>The brand identity extends across social media graphics, digital wallpapers, illustrated merchandise, and Etsy product listings. Each design reinforces a consistent visual identity while encouraging people of all ages to slow down, unwind, and enjoy coloring.</p>
+        <div class="info__body">
+          <p>Hue &amp; You is a coloring book brand centered around creativity, mindfulness, and everyday joy. The identity combines playful typography, soft purple tones, organic shapes, and an expressive mascot.</p>
+          <p>The brand extends across social media graphics, digital wallpapers, merchandise, and Etsy listings. Each design encourages people of all ages to slow down, unwind, and enjoy coloring.</p>
+        </div>
+
+        <dl class="info__meta">
+          <div>
+            <dt>Branding &amp; Social Media</dt>
+            <dd>Madi Houge</dd>
           </div>
+          <div>
+            <dt>Project Deliverables</dt>
+            <dd>Visual identity, logo design, mascot design, illustration, social media design, digital marketing graphics, and merchandise design.</dd>
+          </div>
+        </dl>
+      </article>
 
-          <dl class="info__meta">
-            <div>
-              <dt>Project scope</dt>
-              <dd>Visual Identity, Mascot Design, Illustration, Social Media Design, Digital Marketing Graphics &amp; Merchandise Design.</dd>
-            </div>
-            <div>
-              <dt>Design</dt>
-              <dd>Madi Houge</dd>
-            </div>
-          </dl>
-        </article>
-        <figure class="panel panel--fill organic" style="--ar: 1254 / 1254">
-          <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/sticker.png" width="1254" height="1254" alt="Collage of Hue &amp; You mascot stickers" loading="lazy">
-        </figure>
-      </div>
-      <!-- Right: main photo, photos beneath -->
-      <div class="col col--right">
-        <figure class="panel panel--hero organic">
-          <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/hero.png" width="1774" height="887" alt="Hue &amp; You Etsy listing on a laptop, with mascot stickers, enamel pin card, coffee mug and markers">
-        </figure>
-        <!-- graphic + pin (widths follow each photo's proportions, so they share one height) -->
-        <div class="row row--custom" style="--cols: minmax(0, 1.0000fr) minmax(0, 1.0000fr)">
-          <figure class="panel organic" style="--ar: 1254 / 1254">
-            <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/graphic.png" width="1254" height="1254" alt="Hue &amp; You social media graphic" loading="lazy">
-          </figure>
-          <figure class="panel organic" style="--ar: 1254 / 1254">
-            <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/pin.png" width="1254" height="1254" alt="Hue &amp; You mascot enamel pin on a backing card" loading="lazy">
-          </figure>
-        </div>
-        <!-- laptop + phone (widths follow each photo's proportions, so they share one height) -->
-        <div class="row row--custom" style="--cols: minmax(0, 1.2496fr) minmax(0, 0.5628fr)">
-          <figure class="panel organic" style="--ar: 1402 / 1122">
-            <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/laptop.png" width="1402" height="1122" alt="Hue &amp; You Etsy product listing on a laptop" loading="lazy">
-          </figure>
-          <figure class="panel organic" style="--ar: 941 / 1672">
-            <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/phone.png" width="941" height="1672" alt="Hue &amp; You phone wallpaper" loading="lazy">
-          </figure>
-        </div>
-      </div>
+      <figure class="panel panel--hero organic" style="--hero-ar: 2 / 1">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/hero.png" width="1774" height="887" alt="Hue &amp; You Etsy listing on a laptop, with mascot stickers, enamel pin card, coffee mug and markers">
+      </figure>
+    </div>
+
+    <!-- Row 2: social media graphic, enamel pin, sticker collage (three squares) -->
+    <div class="row row--custom" style="--cols: repeat(3, minmax(0, 1fr))">
+      <figure class="panel organic" style="--ar: 1254 / 1254">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/graphic.png" width="1254" height="1254" alt="Hue &amp; You social media graphic" loading="lazy">
+      </figure>
+      <figure class="panel organic" style="--ar: 1254 / 1254">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/pin.png" width="1254" height="1254" alt="Hue &amp; You mascot enamel pin on a backing card" loading="lazy">
+      </figure>
+      <figure class="panel organic" style="--ar: 1254 / 1254">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/sticker.png" width="1254" height="1254" alt="Collage of Hue &amp; You mascot stickers" loading="lazy">
+      </figure>
+    </div>
+
+    <!-- Row 3: laptop + phone (widths follow each photo's proportions, so they share one height) -->
+    <div class="row row--custom" style="--cols: minmax(0, 1.2496fr) minmax(0, 0.5628fr)">
+      <figure class="panel organic" style="--ar: 1402 / 1122">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/laptop.png" width="1402" height="1122" alt="Hue &amp; You Etsy product listing on a laptop" loading="lazy">
+      </figure>
+      <figure class="panel organic" style="--ar: 941 / 1672">
+        <img src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/hue-and-you/phone.png" width="941" height="1672" alt="Hue &amp; You phone wallpaper" loading="lazy">
+      </figure>
     </div>
 
   </main>

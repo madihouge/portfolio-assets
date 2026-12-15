@@ -6,7 +6,7 @@
 
 :root {
   --info-bg: #F9E5D6;        /* soft peach information box */
-  --info-ink: #5B1434;       /* deep plum text             */
+  --info-ink: #301C3D;       /* midnight plum text         */
 
   --p-margin: clamp(8px, 1.5vw, 22px);   /* small outer margins   */
   --p-gap: 10px;                         /* narrow, even gaps     */
@@ -68,45 +68,56 @@
   object-position: var(--pos, 50% 50%);
 }
 
-/* ---------- Information box ---------- */
+/* ---------- Information box ----------
+   One shared format for every project page:
+   title, description, category / Madi Houge, Project Deliverables.
+   Every box uses the Cowgirls & Angels sizes; text is never shrunk to fit. */
 
 .info {
   background: var(--info-bg);
   color: var(--info-ink);
   padding: clamp(20px, 1.9vw, 34px) clamp(20px, 2vw, 36px);
   border-radius: calc(var(--p-radius) * 1.1) var(--p-radius) calc(var(--p-radius) * 1.15) calc(var(--p-radius) * 0.9);
-  font-family: var(--font-ui);
-  font-size: clamp(14px, 0.97vw, 16px);
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(14px, 1.11vw, 17.6px);   /* Cowgirls & Angels size: description and deliverables */
+  line-height: 1.58;
+  letter-spacing: 0.05px;
   text-align: left;
 }
 
-/* Larger reading size for shorter descriptions (fills the box comfortably) */
-.info--large { font-size: clamp(15px, 1.2vw, 19px); }
-
 .info__title {
   margin: 0;
-  font-size: 1.3em;
-  font-weight: 700;
+  font-family: var(--font-title);
+  font-size: 1.45em;
+  font-weight: var(--weight-title);
   line-height: 1.2;
 }
 
-.info__year {
+.info__category {
   margin: 0.15em 0 0;
-  font-weight: 600;
+  font-family: var(--font-sub);
+  font-weight: var(--weight-sub);
 }
 
 .info__body { margin-top: 1.25em; }
+
+.info__body p,
+.info__meta dd {
+  font-size: 1em;
+  font-weight: var(--weight-body);
+  line-height: 1.58;
+}
 
 .info__body p { margin: 0 0 0.85em; }
 
 .info__meta { margin: 1.3em 0 0; }
 
+.info__meta dd { margin: 0; }
+
 .info__meta div + div { margin-top: 0.85em; }
 
-.info__meta dt { font-weight: 700; }
-
-.info__meta dd { margin: 0; }
+.info__meta dt { font-family: var(--font-sub); font-weight: var(--weight-sub); }
 
 /* ==========================================================
    RESPONSIVE
@@ -116,7 +127,7 @@
    isn't trimmed and the text isn't cramped */
 @media (max-width: 1199px) {
   .row--intro { grid-template-columns: minmax(0, 1fr); }
-  .row--intro .panel--hero { min-height: 0; aspect-ratio: 1535 / 1024; }
+  .row--intro .panel--hero { min-height: 0; aspect-ratio: var(--hero-ar, 1535 / 1024); }
   .info { max-width: none; }
   .info > * { max-width: 62ch; }
 }
