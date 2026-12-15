@@ -215,8 +215,49 @@
 .lightbox-open,
 .lightbox-open body { overflow: hidden; }   /* page doesn't scroll behind the photo */
 
+/* Browse arrows: plain cream chevrons, nothing around them, fixed either
+   side of the screen so they stay put while the photos change. */
+.lightbox { --nav-w: clamp(26px, 2.2vw, 36px); --nav-gap: clamp(12px, 2vw, 32px); }
+.lightbox:has(.lightbox__nav) { padding-inline: calc(var(--nav-w) + 2 * var(--nav-gap)); }
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  width: var(--nav-w);
+  height: calc(var(--nav-w) * 2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform 250ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.lightbox__nav--prev { left: var(--nav-gap); }
+.lightbox__nav--next { right: var(--nav-gap); }
+.lightbox__nav--prev:hover { transform: translate(-4px, -50%); }   /* nudges the way it points */
+.lightbox__nav--next:hover { transform: translate(4px, -50%); }
+
+.lightbox__nav svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lightbox__chevron {
+  fill: none;
+  stroke: #FEF7E5;          /* cream */
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lightbox__nav:focus { outline: none; }
+.lightbox__nav:focus-visible { outline: 2px solid #FEF7E5; outline-offset: 4px; border-radius: 6px; }
+
+/* Phones: the photo fills the width, so the chevrons sit over its edges */
+@media (max-width: 640px) {
+  .lightbox:has(.lightbox__nav) { padding-inline: 12px; }
+  .lightbox { --nav-gap: 16px; }
+}
+
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lightbox { animation: none; }
+  .lightbox__nav { transition: none; }
 }

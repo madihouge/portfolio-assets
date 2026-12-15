@@ -1,0 +1,46 @@
+/* ==========================================================
+   Back-to-top button (js/back-to-top.js adds it to the page)
+   Lavender from the homepage lettering, deep plum arrow.
+   Flat SVG: no outlines, gradients, shadows or textures.
+   ========================================================== */
+
+.to-top {
+  --to-top-lavender: #BBA8F3;   /* homepage "Madi Houge" lettering */
+  --to-top-plum: #301C3D;       /* site's deep plum                */
+
+  position: fixed;
+  right: clamp(14px, 2vw, 32px);
+  bottom: clamp(14px, 2vw, 32px);
+  z-index: 90;                  /* under the photo zoom (100)      */
+  width: clamp(52px, 4.2vw, 68px);
+  height: clamp(52px, 4.2vw, 68px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 250ms ease;
+}
+
+/* subtle lift on hover */
+.to-top:hover { transform: translateY(-4px); }
+
+.to-top svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.to-top .to-top__blob  { fill: var(--to-top-lavender); }
+.to-top .to-top__arrow {
+  fill: none;
+  stroke: var(--to-top-plum);
+  stroke-width: 5.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* keyboard users still see where focus is (mouse clicks don't show it) */
+.to-top:focus { outline: none; }
+.to-top:focus-visible { outline: 2.5px solid var(--to-top-plum); outline-offset: 3px; border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+  .to-top:hover { transform: none; }
+}
