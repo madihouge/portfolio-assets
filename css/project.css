@@ -186,25 +186,22 @@
    ========================================================== */
 @media (max-width: 640px) {
   .page-project {
-    --logo-h: 54px;      /* the centred logo, as on Work */
-    --head-mid: 36.5px;  /* the logo's and menu button's middle, from the top */
-    --head-h: 79px;      /* where the content starts, as on Work */
+    --logo-h: 58px;      /* the top-left logo, as on Work */
+    --head-mid: 43px;    /* the logo's and menu button's middle, from the top (14px clear of the top edge) */
+    --head-h: 84.5px;    /* where the content starts, as on Work */
     --p-margin: 20px;    /* Work's side margins */
     --p-gap: 12px;       /* Work's spacing between photos */
   }
 
-  /* ---- Header: the logo centred, the plum menu button in the corner ---- */
+  /* ---- Header: the logo top-left, the plum menu button top-right ---- */
   .page-project .topbar {
     position: relative;
-    justify-content: center;
-    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+    justify-content: flex-start;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0 18px;   /* drawn logo 20px in */
   }
   .page-project .topbar .nav,
   .page-project .topbar .social { display: none; }
-  .page-project .logo {
-    top: 0;
-    left: calc(var(--logo-h) * -0.017);   /* centre the drawing itself */
-  }
+  .page-project .logo { top: 0; }
   .page-project .m-menu-btn {
     position: absolute;
     top: calc(var(--head-mid) - 18px);
@@ -247,7 +244,7 @@
 
 /* Very narrow phones: a slightly smaller logo, as on Work */
 @media (max-width: 380px) {
-  .page-project { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
+  .page-project { --logo-h: 52px; --head-mid: 40px; --head-h: 79px; }
 }
 
 /* ==========================================================

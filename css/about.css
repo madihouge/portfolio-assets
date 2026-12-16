@@ -284,43 +284,43 @@ body.page-about { background: var(--about-plum); }
 
 /* ==========================================================
    PHONES (640px and narrower): the desktop composition turned
-   portrait. The full-colour logo is centred at the top with the
-   cream menu button in the top-right corner, level with it. The
+   portrait. The full-colour logo sits in the top-left corner with
+   the cream menu button in the top-right corner, level with it. The
    illustration (character, What I do, Outside of design, Tools)
    is placed in one 350-unit frame (--m = one unit) so it keeps
    its balance on every phone width. Then the two panels.
    ========================================================== */
 
 @media (max-width: 640px) {
-  /* ---- Header: the logo centred, the menu button in the corner ---- */
+  /* ---- Header: the logo top-left, the cream menu button top-right ---- */
   .page-about {
-    --edge: clamp(11px, 3.6vw, 18px);
-    --logo-h: 65px;      /* the centred logo (a fifth larger than Work's) */
-    --head-mid: 42px;    /* the logo's and menu button's middle, from the top */
+    --logo-h: 58px;      /* the top-left logo, as on every phone page */
+    --head-mid: 43px;    /* the logo's and menu button's middle, from the top (14px clear of the top edge) */
+    --head-h: 80px;      /* the header's height */
   }
   .page-about .topbar {
     position: relative;
-    justify-content: center;
-    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+    justify-content: flex-start;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px
+             calc(var(--head-h) - var(--head-mid) - var(--logo-h) / 2) 18px;   /* drawn logo 20px in */
   }
   .page-about .topbar .nav,
   .page-about .topbar .social { display: none; }
-  .page-about .logo {
-    top: 0;
-    left: calc(var(--logo-h) * -0.017);   /* centre the drawing itself, as on Work */
-  }
+  .page-about .logo { top: 0; }
   .page-about .m-menu-btn {
     position: absolute;
     z-index: 2;
     top: calc(var(--head-mid) - 18px);
-    right: calc(var(--edge) - 11px);
-  }
-  /* the menu's X sits exactly over these lines */
-  .page-about .m-menu { --m-x-top: calc(var(--head-mid) - 18px); }
-  @media (max-width: 380px) {
-    .page-about { --logo-h: 58px; --head-mid: 39px; }
+    right: 9px;                   /* the lines end 20px in */
   }
   .page-about .m-menu-btn span { background: var(--about-cream); }
+  .page-about .m-menu {
+    --m-x-top: calc(var(--head-mid) - 18px);
+    --m-x-right: 9px;
+  }
+  @media (max-width: 380px) {
+    .page-about { --logo-h: 52px; --head-mid: 40px; --head-h: 73px; }
+  }
 
   .about__stage {
     container-type: inline-size;

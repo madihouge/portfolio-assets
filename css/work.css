@@ -308,26 +308,23 @@ a { color: inherit; }
    ========================================================== */
 @media (max-width: 640px) {
   .page-work {
-    --logo-h: 54px;      /* the centred logo */
-    --head-mid: 36.5px;  /* the logo's and menu button's middle, from the top */
-    --head-h: 79px;      /* where the first project starts */
+    --logo-h: 58px;      /* the logo, top-left (same header on every phone page) */
+    --head-mid: 43px;    /* the logo's and menu button's middle, from the top (14px clear of the top edge) */
+    --head-h: 84.5px;    /* where the first project starts */
   }
   body.page-work { background: #F8EDE6; }   /* the homepage's cream */
 
-  /* ---- Header: the logo centred on the screen, the menu button in the
-     top-right corner (taken out of the row so it can't push the logo
-     off-centre), level with the logo's middle ---- */
+  /* ---- Header: the logo in the top-left corner, the menu button in the
+     top-right corner, level with the logo's middle. The drawn logo and
+     the menu lines both sit 20px in (the gallery's margins). ---- */
   .page-work .topbar {
     position: relative;
-    justify-content: center;
-    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+    justify-content: flex-start;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0 18px;   /* the drawing starts ~2px into its image */
   }
   .page-work .topbar .nav,
   .page-work .topbar .social { display: none; }
-  .page-work .logo {
-    top: 0;
-    left: calc(var(--logo-h) * -0.017);   /* the drawing starts a hair in from the image's left edge: centre the drawing itself */
-  }
+  .page-work .logo { top: 0; }
   .page-work .m-menu-btn {
     position: absolute;
     top: calc(var(--head-mid) - 18px);
@@ -384,5 +381,5 @@ a { color: inherit; }
 
 /* Very narrow phones: a slightly smaller logo */
 @media (max-width: 380px) {
-  .page-work { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
+  .page-work { --logo-h: 52px; --head-mid: 40px; --head-h: 79px; }
 }
