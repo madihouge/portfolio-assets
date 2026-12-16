@@ -346,28 +346,32 @@
   .info > * { max-width: 86ch; }
 }
 
-/* Landscape: two balanced columns inside the box: title, category and
-   description on the left; design credit and deliverables on the
-   right. Type a little larger. */
+/* Landscape: the desktop layout, as is: the information box beside the
+   full collection photo (one third / two thirds), with the desktop's
+   type sizes, spacing, padding and paragraph widths, scaled to the
+   screen width exactly as on desktop. This undoes the narrower-screen
+   rules above (box over the photo, 62ch lines). */
 @media (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
        (min-width: 1025px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  .info {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(40px, 5vw, 64px);
-    padding: 30px 38px 30px;
-    font-size: clamp(15px, 1.3vw, 16px);
+  .row--intro { grid-template-columns: minmax(0, 33fr) minmax(0, 67fr); }
+  .row--intro .panel--hero {
+    /* at least the photo's own height at this width (its own proportions,
+       e.g. Hue & You's 2:1), so it is only trimmed if the text is taller */
+    min-height: calc((100vw - 2 * var(--p-margin) - var(--p-gap)) * 0.67 / (var(--hero-ar, 1535 / 1024)));
+    aspect-ratio: auto;
   }
   .info > * { max-width: none; }
-  .info__title,
-  .info__category,
-  .info__body { grid-column: 1; }
+
+  /* a more compact box, so the photo beside it is cropped less: body
+     text about 10% smaller, tighter paragraph spacing and padding
+     (title, category and headings keep their sizes) */
+  .info { padding: 18px 20px 20px; }
+  .info__body { margin-top: 0.9em; }
+  .info__body p,
+  .info__meta dd { font-size: 0.9em; line-height: 1.5; }
+  .info__body p { margin-bottom: 0.6em; }
   .info__body p:last-child { margin-bottom: 0; }
-  .info__meta {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: start;
-    margin: 0.3em 0 0;    /* level with the title's text */
-  }
+  .info__meta { margin-top: 0.95em; }
+  .info__meta div + div { margin-top: 0.6em; }
 }
+
