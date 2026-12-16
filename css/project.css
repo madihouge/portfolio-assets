@@ -329,3 +329,45 @@
   .lightbox { animation: none; }
   .lightbox__nav { transition: none; }
 }
+
+/* ==========================================================
+   TABLET INFORMATION BOX (iPad and similar), every project page
+   641–1024px wide, plus touch tablets up to 1199px, where the box
+   sits above the collection photo (desktop mice at 1025px+ keep the
+   desktop box; touch tablets wider than 1199px keep it beside the
+   photo, as on desktop). Wording, colours, photos and corners are unchanged.
+   ========================================================== */
+
+/* Portrait: the same stacked layout and type size, with the text
+   using more of the box's width (still a comfortable line length) */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait),
+       (min-width: 1025px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .info { padding: 26px 30px 28px; }
+  .info > * { max-width: 86ch; }
+}
+
+/* Landscape: two balanced columns inside the box: title, category and
+   description on the left; design credit and deliverables on the
+   right. Type a little larger. */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
+       (min-width: 1025px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(40px, 5vw, 64px);
+    padding: 30px 38px 30px;
+    font-size: clamp(15px, 1.3vw, 16px);
+  }
+  .info > * { max-width: none; }
+  .info__title,
+  .info__category,
+  .info__body { grid-column: 1; }
+  .info__body p:last-child { margin-bottom: 0; }
+  .info__meta {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin: 0.3em 0 0;    /* level with the title's text */
+  }
+}
