@@ -1,0 +1,17 @@
+/* Full-colour pencil-riding girl in the nav (Work, About, Contact and
+   project pages): plum on Work, sky blue on About and Contact, red on the
+   project pages. The artwork is shown as-is (no mask) and fitted into the
+   logo's existing box, so every colour has the same height, position and
+   proportions. */
+.logo img,
+.page-about .logo img,
+.page-contact .logo img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
+  background: none;
+  -webkit-mask: none;
+          mask: none;
+}

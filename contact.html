@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Outfit:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Shared typography (font variables) -->
   <link rel="stylesheet" href="css/fonts.css">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="css/contact.css">
   <!-- Back-to-top button (shared by every page) -->
   <link rel="stylesheet" href="css/back-to-top.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/nav-icon.css">
 </head>
 <body class="page-contact">
 
@@ -26,7 +28,7 @@
        ========================================================= -->
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="Madi Houge — home">
-      <img src="global/web/rocket-outline.png" width="1536" height="1024" alt="">
+      <img src="global/web/pencil-girl-sky.png" width="495" height="384" alt="">
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -55,21 +57,21 @@
 
   <!-- =========================================================
        CONTACT
-       Desktop: laid out from contact/contact reference .png.
-       Smaller screens: lettering above the form.
+       Desktop: laid out from the approved reference (1676 x 939):
+       lettering and intro on the left, the form on the right with
+       Madi leaning on its top field.
+       Smaller screens: lettering and intro above the form.
        Artwork is in contact/web/ (copies of contact/ trimmed to their
        drawn edges).
        ========================================================= -->
   <main class="contact">
     <div class="contact__stage">
 
-      <!-- Pink looping lines and the sparkles beside the lower one (decorative, desktop only) -->
-      <img class="contact__swirl" src="contact/web/loop-lower.png" width="1140" height="733" alt="">
-      <img class="contact__swish" src="contact/web/loop-upper.png" width="1692" height="478" alt="">
+      <!-- Sparkles under the intro (decorative, desktop only) -->
       <img class="contact__sparkle contact__sparkle--golden" src="contact/web/stars-golden-ivory.png" width="178" height="185" alt="">
       <img class="contact__sparkle contact__sparkle--cream" src="contact/web/stars-yellow-cream.png" width="206" height="182" alt="">
 
-      <!-- "Let's Create Something!" lettering with its burst and stars -->
+      <!-- "Let's Create Something!" lettering with its burst and stars, and the intro -->
       <div class="contact__hello">
         <h1 class="contact__title">
           <img src="contact/web/contact-lettering.svg" width="738" height="562" alt="Let’s Create Something!">
@@ -77,26 +79,30 @@
         <img class="contact__burst" src="contact/web/burst-rays.png" width="231" height="236" alt="">
         <img class="contact__star" src="contact/web/stars-three.png" width="277" height="380" alt="">
       </div>
+      <p class="contact__intro">Have a project in mind? I’d love to hear what you’re dreaming&nbsp;up!</p>
 
-      <!-- Notebook-paper contact form, with Madi on her paper airplane above it -->
-      <div class="contact__paper">
-        <img class="contact__airplane" src="contact/web/airplane.png" width="1000" height="711"
-             alt="Madi flying a paper airplane, holding up a letter">
-        <picture>
-          <source media="(min-width: 600px)" srcset="contact/web/form.png" width="1403" height="896">
-          <img class="contact__paper-art" src="contact/web/paper.png" width="1355" height="1032" alt="">
-        </picture>
-
-        <!-- FORM SUBMISSION: no service is set up yet. To receive messages,
-             create a form with a service such as Formspree (formspree.io) and
-             paste its endpoint URL into action="" below, for example
-             action="https://formspree.io/f/abcdwxyz". -->
-        <form class="contact__form" action="" method="POST">
+      <!-- FORM SUBMISSION: messages are delivered by FormSubmit (formsubmit.co)
+           to the address in action="". The very first message sends a one-time
+           activation email to that inbox; click the link in it and every
+           message after that arrives as an email. FormSubmit then also gives a
+           private form ID that can replace the address below to keep it out of
+           the page. Replies go straight to the visitor (the "email" field). -->
+      <form class="contact__form" action="https://formsubmit.co/madihouge1124@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your portfolio website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <!-- Fields laid out from contact/form.png, with Madi (cut from it)
+             leaning on the top of the name field -->
+        <div class="contact__fields">
           <div class="field field--name">
             <label for="contact-name">name</label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            <div class="field__box">
+              <img class="contact__girl" src="contact/web/form-girl.png" width="1071" height="456"
+                   alt="Madi holding up a letter with a heart on it">
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
           </div>
-          <div class="field field--email">
+          <div class="field">
             <label for="contact-email">email</label>
             <input id="contact-email" name="email" type="email" autocomplete="email" required>
           </div>
@@ -104,12 +110,16 @@
             <label for="contact-message">message</label>
             <textarea id="contact-message" name="message" required></textarea>
           </div>
-          <!-- Spam trap: hidden from people, bots fill it in -->
-          <input class="contact__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <!-- Spam trap: hidden from people, bots fill it in -->
+        <input class="contact__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact__send-row">
+          <img class="contact__marks" src="contact/web/send-marks-left.png" width="86" height="133" alt="">
           <button class="contact__send" type="submit">send</button>
-          <p class="contact__status visually-hidden" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+          <img class="contact__marks" src="contact/web/send-marks-right.png" width="87" height="136" alt="">
+        </div>
+        <p class="contact__status visually-hidden" role="status" aria-live="polite"></p>
+      </form>
 
     </div>
 
