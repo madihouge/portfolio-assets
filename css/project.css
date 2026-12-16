@@ -180,6 +180,77 @@
 }
 
 /* ==========================================================
+   PHONES (640px and narrower): the mobile Work page's header and
+   margins on every project page (scoped to .page-project, so the
+   Work page and the rest of the site are untouched).
+   ========================================================== */
+@media (max-width: 640px) {
+  .page-project {
+    --logo-h: 54px;      /* the centred logo, as on Work */
+    --head-mid: 36.5px;  /* the logo's and menu button's middle, from the top */
+    --head-h: 79px;      /* where the content starts, as on Work */
+    --p-margin: 20px;    /* Work's side margins */
+    --p-gap: 12px;       /* Work's spacing between photos */
+  }
+
+  /* ---- Header: the logo centred, the plum menu button in the corner ---- */
+  .page-project .topbar {
+    position: relative;
+    justify-content: center;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+  }
+  .page-project .topbar .nav,
+  .page-project .topbar .social { display: none; }
+  .page-project .logo {
+    top: 0;
+    left: calc(var(--logo-h) * -0.017);   /* centre the drawing itself */
+  }
+  .page-project .m-menu-btn {
+    position: absolute;
+    top: calc(var(--head-mid) - 18px);
+    right: 9px;
+  }
+  .page-project .m-menu-btn span { background: #451138; }   /* the logo's plum */
+  .page-project .m-menu {
+    --m-x-top: calc(var(--head-mid) - 18px);
+    --m-x-right: 9px;
+  }
+
+  /* ---- Content: Work's margins and spacing ---- */
+  .page-project .project {
+    padding: calc(var(--head-h) - var(--head-mid) - var(--logo-h) / 2) var(--p-margin) var(--p-margin);
+  }
+
+  /* ---- Information box: slightly smaller text and spacing; the
+     title keeps its size ---- */
+  .page-project .info {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .page-project .info__title { font-size: 20.3px; }   /* unchanged: 1.45 x the former 14px */
+  .page-project .info__category { font-size: 14px; } /* unchanged */
+  .page-project .info__body { margin-top: 1em; }
+  .page-project .info__body p,
+  .page-project .info__meta dd { line-height: 1.5; }
+  .page-project .info__body p { margin-bottom: 0.7em; }
+  .page-project .info__meta { margin-top: 1.05em; }
+  .page-project .info__meta div + div { margin-top: 0.7em; }
+
+  /* ---- Back-to-top: the Work page's smaller arrow ---- */
+  .page-project .to-top {
+    width: 37px;
+    height: 37px;
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+/* Very narrow phones: a slightly smaller logo, as on Work */
+@media (max-width: 380px) {
+  .page-project { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
+}
+
+/* ==========================================================
    PHOTO ZOOM (js/lightbox.js)
    ========================================================== */
 
