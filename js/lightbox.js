@@ -7,7 +7,10 @@
      - ← / → keys, Escape to close
      - swipe left / right on touch screens
    Click anywhere outside the photo and arrows to close. The page
-   stays at exactly the same scroll position underneath. */
+   stays at exactly the same scroll position underneath.
+   Opening a photo adds a step to the browser history, so the back
+   button or a swipe back closes the photo first, and the next
+   swipe back goes to the previous page as usual. */
 
 (function () {
   var photos = Array.prototype.slice.call(document.querySelectorAll('.project .panel img'));
@@ -64,7 +67,11 @@
     });
   }
 
+  // A history step for the open photo (see the note at the top)
+  if (history.state && history.state.lightbox) history.replaceState(null, '');
+
   function open(img) {
+    if (!(history.state && history.state.lightbox)) history.pushState({ lightbox: true }, '');
     lastFocus = img;
     savedScroll = window.scrollY;
     show(photos.indexOf(img));
@@ -74,7 +81,17 @@
     overlay.focus({ preventScroll: true });
   }
 
+  // Closing from the page (click, Escape) also steps back out of the
+  // photo's history entry; closing by going back has already done that
   function close() {
+    if (overlay.hidden) return;
+    if (history.state && history.state.lightbox) { history.back(); return; }   // popstate closes it
+    hide();
+  }
+  window.addEventListener('popstate', function () { hide(); });
+
+  function hide() {
+    if (overlay.hidden) return;
     overlay.hidden = true;
     document.documentElement.classList.remove('lightbox-open');
     big.removeAttribute('src');
