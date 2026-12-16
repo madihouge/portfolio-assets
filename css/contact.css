@@ -59,7 +59,6 @@ body.page-contact {
 .contact__cloud,
 .contact__burst,
 .contact__star,
-.contact__sparkle,
 .contact__marks,
 .contact__girl { pointer-events: none; user-select: none; }
 
@@ -224,7 +223,7 @@ body.page-contact {
    height scales) and sits centred in the window, so every part
    keeps its place relative to the others and nothing stretches.
      lettering   x 66,   y 164, width 500
-     intro       x 84,   y 552, under the lettering
+     intro       x 84,   y 584, under the lettering
      form        x 767, y 112 (top of Madi), width 788; fields
                  and Madi in the proportions of contact/form.png
    The clouds sit outside the canvas, in the window's corners.
@@ -270,7 +269,7 @@ body.page-contact {
   }
   .contact__intro {
     left: calc(84 * var(--u));
-    top: calc(552 * var(--u));
+    top: calc(584 * var(--u));
     width: calc(520 * var(--u));
     font-size: calc(28 * var(--u));
     line-height: 1.4;
@@ -284,17 +283,6 @@ body.page-contact {
   .contact__send-row { --send-h: calc(80 * var(--u)); margin-top: calc(45 * var(--u)); gap: calc(23 * var(--u)); }
   .contact__send { width: calc(304 * var(--u)); font-size: calc(52 * var(--u)); }
   .contact .contact__marks { width: calc(54 * var(--u)); margin-top: calc(-16 * var(--u)); }
-
-  .contact__sparkle--golden {
-    left: calc(142 * var(--u));
-    top: calc(680 * var(--u));
-    width: calc(53 * var(--u)) !important;
-  }
-  .contact__sparkle--cream {
-    left: calc(466 * var(--u));
-    top: calc(794 * var(--u));
-    width: calc(58 * var(--u)) !important;
-  }
 
   /* Clouds in the window's bottom corners */
   .contact__cloud  { position: absolute; bottom: 0; z-index: 0; }
@@ -324,12 +312,11 @@ body.page-contact {
     margin: 0 auto;
     padding: 8px 24px clamp(96px, 16vw, 150px);
   }
-  .contact .contact__sparkle { display: none; }
 
   .contact__hello { width: min(440px, 78%); }
   .contact__intro {
     max-width: 30em;
-    margin-top: 18px;
+    margin-top: 28px;
     font-size: clamp(16px, 2.4vw, 20px);
     line-height: 1.35;
     text-align: center;
