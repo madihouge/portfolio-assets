@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="css/fonts.css">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Phone menu (shared with Work) -->
+  <link rel="stylesheet" href="css/m-menu.css">
   <!-- Back-to-top button (shared by every page) -->
   <link rel="stylesheet" href="css/back-to-top.css">
   <link rel="stylesheet" href="css/cursor.css">
@@ -155,6 +157,12 @@
   <!-- Phones only: the full-screen menu opened by the button in the
        hero. It sits outside the hero so it can cover the whole screen. -->
   <div class="m-menu" id="m-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <!-- tints for the stars below (the same as the hero's) -->
+    <svg class="m-menu__filters" aria-hidden="true" focusable="false">
+      <filter id="m-star-cream" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#F7EDE2"/><feComposite in2="a" operator="in"/></filter>
+      <filter id="m-star-white" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#FFFFFF"/><feComposite in2="a" operator="in"/></filter>
+      <filter id="m-star-butter" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#F5D78E"/><feComposite in2="a" operator="in"/></filter>
+    </svg>
     <div class="m-menu__sky" aria-hidden="true">
       <img class="m-menu__dot" style="--x:9%; --y:5%; --s:5px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
       <img class="m-menu__dot" style="--x:31%; --y:9%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
@@ -172,12 +180,12 @@
       <img class="m-menu__dot" style="--x:45%; --y:84%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
       <img class="m-menu__dot" style="--x:22%; --y:55%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
       <img class="m-menu__dot" style="--x:85%; --y:63%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
-      <img class="m-menu__star hh-star-cream" style="--x:15%; --y:14%; --s:20px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
-      <img class="m-menu__star hh-star-butter" style="--x:86%; --y:8%; --s:15px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
-      <img class="m-menu__star hh-star-cream" style="--x:92%; --y:40%; --s:14px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
-      <img class="m-menu__star hh-star-butter" style="--x:7%; --y:85%; --s:18px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
-      <img class="m-menu__star hh-star-cream" style="--x:80%; --y:87%; --s:21px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
-      <img class="m-menu__star hh-star-white" style="--x:25%; --y:38%; --s:11px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:15%; --y:14%; --s:20px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--butter" style="--x:86%; --y:8%; --s:15px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:92%; --y:40%; --s:14px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--butter" style="--x:7%; --y:85%; --s:18px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:80%; --y:87%; --s:21px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--white" style="--x:25%; --y:38%; --s:11px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
     </div>
     <button class="m-menu__close" type="button" aria-label="Close menu"><span></span><span></span></button>
     <nav class="m-menu__inner" aria-label="Main">

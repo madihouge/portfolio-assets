@@ -233,10 +233,6 @@ a { color: inherit; }
   .nav__links a::before { transition: none; }
 }
 
-/* Phone-only logo, menu button and menu (see MOBILE below) */
-.m-menu-btn,
-.m-menu { display: none; }
-
 /* ---------- Social icons ---------- */
 
 .social {
@@ -441,165 +437,10 @@ a { color: inherit; }
     position: absolute;
     top: calc(var(--edge) - 10px);
     right: calc(var(--edge) - 11px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4.25px;
-    width: 44px;
-    height: 36px;
-    padding: 0 11px;
-    border: 0;
-    background: none;
-    -webkit-tap-highlight-color: transparent;
   }
-  .m-menu-btn span {
-    display: block;
-    height: 2.5px;
-    border-radius: 2px;
-    background: var(--cream);
-    transition: transform 200ms ease, opacity 200ms ease, background-color 150ms ease;
-  }
-  .m-menu-btn span:nth-child(2) { width: 78%; }   /* a little hand-drawn unevenness */
-  .m-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.75px) rotate(45deg); }
-  .m-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .m-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.75px) rotate(-45deg); }
-  /* no ring around the button: keyboard focus turns the lines lavender instead */
-  .m-menu-btn:focus,
-  .m-menu-btn:focus-visible { outline: none; }
-  .m-menu-btn:focus-visible span { background: #BBA8F3; }
+  .m-menu-btn span { background: var(--cream); }   /* cream lines on the plum sky */
 
-  /* Menu: covers the whole screen in the hero's plum with a light
-     scattering of the homepage's white dots and stars (.m-menu__sky); the logo, links and social icons sit
-     in one centred group. It fades in and out (js/main.js). */
-  .m-menu {
-    --edge: clamp(11px, 3.6vw, 18px);   /* same corner spacing as the menu button */
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--plum);
-    opacity: 0;
-    transition: opacity 320ms ease;
-  }
-  .m-menu:not([hidden]) { display: flex; }
-  .m-menu-open .m-menu { opacity: 1; }
-  .m-menu-open, .m-menu-open body { overflow: hidden; }   /* the page doesn't scroll behind it */
-
-  /* the lavender X, exactly where the menu button's lines sit */
-  /* the homepage's dots and stars, placed in % of the screen */
-  .m-menu__sky { position: absolute; inset: 0; pointer-events: none; }
-  .m-menu__sky img {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--s);
-    height: auto;
-    transform: translate(-50%, -50%);
-  }
-  .m-menu__dot { height: var(--s); border-radius: 50%; }
-  .m-menu__star { transform: translate(-50%, -50%) rotate(180deg); }   /* turned like the hero's stars */
-
-  .m-menu__close {
-    position: fixed;
-    z-index: 1;
-    top: calc(var(--edge) - 10px);
-    right: calc(var(--edge) - 11px);
-    width: 44px;
-    height: 36px;
-    padding: 0;
-    border: 0;
-    background: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .m-menu__close span {
-    position: absolute;
-    top: 50%;
-    left: 11px;
-    width: 22px;
-    height: 2.5px;
-    margin-top: -1.25px;
-    border-radius: 2px;
-    background: var(--lavender);
-    transform: rotate(45deg);
-    transition: background-color 150ms ease;
-  }
-  .m-menu__close span + span { transform: rotate(-45deg); }
-  .m-menu__close:focus,
-  .m-menu__close:focus-visible { outline: none; }
-  .m-menu__close:focus-visible span { background: #BBA8F3; }
-
-  .m-menu__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    padding: 64px 24px;
-    transform: translateY(14px);
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .m-menu-open .m-menu__inner { transform: none; }
-
-  /* the illustrated logo: takes you home (on the homepage, back to the top) */
-  .m-menu__logo {
-    display: block;
-    margin-bottom: clamp(6px, 1.6vh, 14px);
-    padding: 6px;
-    border-radius: 16px;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .m-menu__logo img { display: block; width: clamp(102px, 32vw, 134px);   /* about 20% smaller */ height: auto; }
-
-  .m-menu__links {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(0px, 0.5vh, 4px);
-  }
-  .m-menu__links a {
-    display: block;
-    padding: 4px 18px;
-    border-radius: 12px;
-    font-family: var(--font-nav);
-    font-weight: var(--weight-nav);
-    font-size: clamp(30px, 9vw, 36px);
-    line-height: 1.2;
-    color: var(--cream);   /* the desktop navigation's cream */
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .m-menu__social {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    margin-top: clamp(10px, 2.2vh, 18px);
-  }
-  .m-menu__social a {
-    display: flex;
-    padding: 8px;
-    border-radius: 12px;
-    color: var(--cream);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .m-menu__social svg {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .m-menu__social svg .fill { fill: currentColor; stroke: none; }
-  .m-menu a:focus { outline: none; }
-  .m-menu__links a:active,
-  .m-menu__links a:focus-visible,
-  .m-menu__social a:active,
-  .m-menu__social a:focus-visible { color: #BBA8F3; }
-  .m-menu__logo:focus-visible { box-shadow: 0 0 0 2px #BBA8F3; }
+  /* The full-screen menu itself: css/m-menu.css (shared with Work) */
 
   /* ---- Hero: the desktop composition, unchanged, zoomed so the
      lettering spans most of the screen (as in "home mobile .png"):
@@ -670,11 +511,9 @@ a { color: inherit; }
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .project__label,
-  .m-menu-btn span { transition: none; }
+  .project__label { transition: none; }
   .labels-on-scroll .project__label,
   .labels-on-scroll .project.is-active .project__label { transform: translateX(-50%); transition: opacity 150ms linear; }
-  .m-menu, .m-menu__inner { transition: none; }
 }
 
 /* Touch screens: the system's own pointer, not the custom desktop cursor */

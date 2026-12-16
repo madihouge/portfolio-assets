@@ -9,11 +9,11 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
   });
 });
 
-/* Phones: menu button in the top-right corner (styles in css/style.css).
-   Opens a full-screen menu that fades in; closes with its X, Escape, or
-   when a link is chosen. Keyboard focus stays inside while it's open. */
+/* Phones: menu button in the top-right corner (homepage and Work; styles
+   in css/m-menu.css). Opens a full-screen menu that fades in; closes with
+   its X, Escape, or when a link is chosen. Keyboard focus stays inside
+   while it's open. */
 (function () {
-  if (!document.body.classList.contains('page-home')) return;   // homepage only
   var button = document.querySelector('.m-menu-btn');
   var menu = document.getElementById('m-menu');
   if (!button || !menu) return;
@@ -53,9 +53,9 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
   });
   menu.addEventListener('click', function (e) {
     if (!e.target.closest('a[href]:not([href="#"])')) return;
-    // the logo leads home; we're already here, so go back to the top
-    // (hidden behind the menu) and fade the menu away instead of reloading
-    if (e.target.closest('.m-menu__logo')) {
+    // the logo leads home; on the homepage we're already there, so go back
+    // to the top (hidden behind the menu) and fade the menu away instead
+    if (e.target.closest('.m-menu__logo') && document.body.classList.contains('page-home')) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'auto' });
       shut();
@@ -76,10 +76,12 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
    the desktop hover). An Intersection Observer finds the projects
    crossing the middle of the screen; of those, the one nearest the
    centre shows its label (the last one once the page reaches the
-   bottom, since it can't scroll up to the centre). Styles: css/style.css. */
+   bottom, since it can't scroll up to the centre). Homepage and Work;
+   styles: css/style.css and css/work.css. */
 (function () {
-  if (!document.body.classList.contains('page-home')) return;   // homepage only
-  var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  var home = document.body.classList.contains('page-home');
+  if (!home && !document.body.classList.contains('page-work')) return;
+  var projects = Array.prototype.slice.call(document.querySelectorAll(home ? '.project' : '.tile'));
   if (!projects.length || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('labels-on-scroll');   // without this, labels just stay visible
 
@@ -96,6 +98,16 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
     var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     var last = projects[projects.length - 1];
     if (atBottom && near.has(last)) best = last;
+    // likewise at the top: when the first project starts above the middle
+    // (Work, which opens straight onto the projects), it can't scroll down
+    // to the centre, so it shows for the first stretch of scrolling
+    var first = projects[0], second = projects[1];
+    if (scrolled && second && near.has(first)) {
+      var r1 = first.getBoundingClientRect(), r2 = second.getBoundingClientRect();
+      var c1 = r1.top + r1.height / 2 + window.scrollY;        // centres, in page coordinates
+      var c2 = r2.top + r2.height / 2 + window.scrollY;
+      if (c1 < mid && window.scrollY < (c2 - mid) / 2) best = first;
+    }
     if (best === active) return;
     if (active) active.classList.remove('is-active');
     if (best) best.classList.add('is-active');
@@ -115,8 +127,9 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
 /* Phones: the back-to-top button appears once the projects begin
    (styles in css/style.css; the button itself is js/back-to-top.js) */
 (function () {
-  if (!document.body.classList.contains('page-home')) return;   // homepage only
-  var gallery = document.getElementById('work');
+  var home = document.body.classList.contains('page-home');
+  if (!home && !document.body.classList.contains('page-work')) return;   // homepage and Work
+  var gallery = home ? document.getElementById('work') : document.querySelector('.projects');
   if (!gallery) return;
   function update() {
     document.body.classList.toggle('to-top-away', gallery.getBoundingClientRect().top > window.innerHeight * 0.5);

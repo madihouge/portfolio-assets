@@ -279,18 +279,91 @@ a { color: inherit; }
    RESPONSIVE
    ========================================================== */
 
+/* ==========================================================
+   MOBILE WORK PAGE (640px and narrower)
+   Matches the mobile homepage: the small plum logo top-left, a plum
+   menu button top-right that opens the shared full-screen menu
+   (css/m-menu.css), then straight into one column of squares with the
+   homepage's margins, spacing and cream, whose labels fade in as each
+   reaches the middle of the screen (js/main.js).
+   ========================================================== */
 @media (max-width: 640px) {
-  :root { --logo-h: 50px; }   /* rocket is wider than tall */
-  .topbar { flex-wrap: wrap; row-gap: 6px; gap: 10px; }
-  .nav__links a { font-size: 16px; padding: 0.2em 0.4em; }
-  .social { gap: 8px; }
-  .social svg { width: 24px; height: 24px; }
+  :root {
+    --logo-h: 54px;      /* the centred logo */
+    --head-mid: 36.5px;  /* the logo's and menu button's middle, from the top */
+    --head-h: 79px;      /* where the first project starts */
+  }
+  body { background: #F8EDE6; }   /* the homepage's cream */
 
-  .projects { grid-template-columns: minmax(0, 1fr); }
+  /* ---- Header: the logo centred on the screen, the menu button in the
+     top-right corner (taken out of the row so it can't push the logo
+     off-centre), level with the logo's middle ---- */
+  .topbar {
+    position: relative;
+    justify-content: center;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+  }
+  .topbar .nav,
+  .topbar .social { display: none; }
+  .logo {
+    top: 0;
+    left: calc(var(--logo-h) * -0.017);   /* the drawing starts a hair in from the image's left edge: centre the drawing itself */
+  }
+  .m-menu-btn {
+    position: absolute;
+    top: calc(var(--head-mid) - 18px);
+    right: 9px;                   /* the lines end on the gallery's right edge */
+  }
+  .m-menu-btn span { background: #451138; }   /* the logo's plum */
+  /* the menu's X sits exactly over these lines */
+  .page-work .m-menu {
+    --m-x-top: calc(var(--head-mid) - 18px);
+    --m-x-right: 9px;
+  }
+
+  /* ---- Projects: one column of squares, as on the homepage ---- */
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    /* the header keeps its height: the first project starts at --head-h */
+    padding: calc(var(--head-h) - var(--head-mid) - var(--logo-h) / 2) 20px 20px;
+  }
+
+  /* Labels fade in and rise slightly as a project reaches the middle of
+     the screen, and fade out as it moves on (same as the homepage) */
+  .tile__label {
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    padding: 0.42em 0.8em 0.46em;
+    font-size: clamp(12.5px, 3.6vw, 14px);
+    white-space: normal;        /* a long name wraps onto a second line rather than being cut */
+    text-wrap: balance;
+    overflow: visible;
+    text-overflow: clip;
+    width: max-content;
+    transition: opacity 380ms ease, transform 380ms ease;
+  }
+  .labels-on-scroll .tile__label { opacity: 0; transform: translate(-50%, 12px); }
+  .labels-on-scroll .tile.is-active .tile__label { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---- Back-to-top: the homepage's size and place ---- */
+  .page-work .to-top {
+    width: 37px;
+    height: 37px;
+    right: 14px;
+    bottom: 16px;
+    transition: transform 250ms ease, opacity 250ms ease, visibility 250ms;
+  }
+  .page-work.to-top-away .to-top { opacity: 0; visibility: hidden; }
 }
 
-/* Very narrow phones: keep logo, nav and icons on one line */
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .tile__label { transition: none; }
+  .labels-on-scroll .tile__label,
+  .labels-on-scroll .tile.is-active .tile__label { transform: translateX(-50%); transition: opacity 150ms linear; }
+}
+
+/* Very narrow phones: a slightly smaller logo */
 @media (max-width: 380px) {
-  :root { --logo-h: 44px; }
-  .nav__links a { font-size: 15px; }
+  :root { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
 }

@@ -1,0 +1,189 @@
+/* ==========================================================
+   Phone menu (640px and narrower), shared by the homepage and Work.
+   A three-line button opens a full-screen plum menu: the
+   illustrated logo, the nav links and the social icons in one
+   centred group, over the homepage's white dots and stars.
+   Open/close: js/main.js. Each page places the button itself and
+   sets its line colour (style.css: cream; work.css: plum).
+   ========================================================== */
+
+.m-menu-btn,
+.m-menu { display: none; }
+
+@media (max-width: 640px) {
+  /* ---- Menu button: three lines, no ring ---- */
+  .m-menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.25px;
+    width: 44px;
+    height: 36px;
+    padding: 0 11px;
+    border: 0;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-menu-btn span {
+    display: block;
+    height: 2.5px;
+    border-radius: 2px;
+    transition: transform 200ms ease, opacity 200ms ease, background-color 150ms ease;
+  }
+  .m-menu-btn span:nth-child(2) { width: 78%; }   /* a little hand-drawn unevenness */
+  .m-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.75px) rotate(45deg); }
+  .m-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .m-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.75px) rotate(-45deg); }
+  /* keyboard focus turns the lines lavender instead of drawing a ring */
+  .m-menu-btn:focus,
+  .m-menu-btn:focus-visible { outline: none; }
+  .m-menu-btn:focus-visible span { background: #BBA8F3; }
+
+  /* ---- The menu: covers the whole screen and fades in and out ---- */
+  .m-menu {
+    --m-plum: #301C3D;
+    --m-cream: #F8EDE6;      /* the desktop navigation's cream */
+    --m-lavender: #E8E7F8;   /* the close button               */
+    --m-focus: #BBA8F3;
+    /* where the X sits: exactly over the page's menu-button lines
+       (these are the homepage's; work.css sets its own) */
+    --m-x-top: calc(clamp(11px, 3.6vw, 18px) - 10px);
+    --m-x-right: calc(clamp(11px, 3.6vw, 18px) - 11px);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--m-plum);
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+  .m-menu:not([hidden]) { display: flex; }
+  .m-menu-open .m-menu { opacity: 1; }
+  .m-menu-open, .m-menu-open body { overflow: hidden; }   /* the page doesn't scroll behind it */
+
+  /* the homepage's dots and stars, placed in % of the screen */
+  .m-menu__filters { position: absolute; width: 0; height: 0; }
+  .m-menu__sky { position: absolute; inset: 0; pointer-events: none; }
+  .m-menu__sky img {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+  .m-menu__dot { height: var(--s); border-radius: 50%; }
+  .m-menu__star { transform: translate(-50%, -50%) rotate(180deg); }   /* turned like the hero's stars */
+  .m-menu__star--cream  { filter: url(#m-star-cream); }
+  .m-menu__star--white  { filter: url(#m-star-white); }
+  .m-menu__star--butter { filter: url(#m-star-butter); }
+
+  /* the lavender X */
+  .m-menu__close {
+    position: fixed;
+    z-index: 1;
+    top: var(--m-x-top);
+    right: var(--m-x-right);
+    width: 44px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-menu__close span {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    width: 22px;
+    height: 2.5px;
+    margin-top: -1.25px;
+    border-radius: 2px;
+    background: var(--m-lavender);
+    transform: rotate(45deg);
+    transition: background-color 150ms ease;
+  }
+  .m-menu__close span + span { transform: rotate(-45deg); }
+  .m-menu__close:focus,
+  .m-menu__close:focus-visible { outline: none; }
+  .m-menu__close:focus-visible span { background: var(--m-focus); }
+
+  .m-menu__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 64px 24px;
+    transform: translateY(14px);
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .m-menu-open .m-menu__inner { transform: none; }
+
+  /* the illustrated logo: takes you home (on the homepage, back to the top) */
+  .m-menu__logo {
+    display: block;
+    margin-bottom: clamp(6px, 1.6vh, 14px);
+    padding: 6px;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-menu__logo img { display: block; width: clamp(102px, 32vw, 134px); height: auto; }
+
+  .m-menu__links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0px, 0.5vh, 4px);
+  }
+  .m-menu__links a {
+    display: block;
+    padding: 4px 18px;
+    border-radius: 12px;
+    font-family: var(--font-nav);
+    font-weight: var(--weight-nav);
+    font-size: clamp(30px, 9vw, 36px);
+    line-height: 1.2;
+    color: var(--m-cream);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m-menu__social {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: clamp(10px, 2.2vh, 18px);
+  }
+  .m-menu__social a {
+    display: flex;
+    padding: 8px;
+    border-radius: 12px;
+    color: var(--m-cream);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-menu__social svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .m-menu__social svg .fill { fill: currentColor; stroke: none; }
+  .m-menu a:focus { outline: none; }
+  .m-menu__links a:active,
+  .m-menu__links a:focus-visible,
+  .m-menu__social a:active,
+  .m-menu__social a:focus-visible { color: var(--m-focus); }
+  .m-menu__logo:focus-visible { box-shadow: 0 0 0 2px var(--m-focus); }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .m-menu-btn span,
+  .m-menu,
+  .m-menu__inner { transition: none; }
+}
