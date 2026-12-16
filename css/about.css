@@ -276,3 +276,258 @@ body.page-about { background: var(--about-plum); }
 @media (max-width: 560px) {
   .about__stage { padding-left: 12px; padding-right: 12px; }
 }
+
+/* Phone-only pieces: hidden everywhere else */
+.about__boxes-m,
+.about__lines-m { display: none; }
+.about__outside { display: contents; }   /* a plain group except on phones */
+
+/* ==========================================================
+   PHONES (640px and narrower): the desktop composition turned
+   portrait. The full-colour logo is centred at the top with the
+   cream menu button in the top-right corner, level with it. The
+   illustration (character, What I do, Outside of design, Tools)
+   is placed in one 350-unit frame (--m = one unit) so it keeps
+   its balance on every phone width. Then the two panels.
+   ========================================================== */
+
+@media (max-width: 640px) {
+  /* ---- Header: the logo centred, the menu button in the corner ---- */
+  .page-about {
+    --edge: clamp(11px, 3.6vw, 18px);
+    --logo-h: 65px;      /* the centred logo (a fifth larger than Work's) */
+    --head-mid: 42px;    /* the logo's and menu button's middle, from the top */
+  }
+  .page-about .topbar {
+    position: relative;
+    justify-content: center;
+    padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
+  }
+  .page-about .topbar .nav,
+  .page-about .topbar .social { display: none; }
+  .page-about .logo {
+    top: 0;
+    left: calc(var(--logo-h) * -0.017);   /* centre the drawing itself, as on Work */
+  }
+  .page-about .m-menu-btn {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--head-mid) - 18px);
+    right: calc(var(--edge) - 11px);
+  }
+  /* the menu's X sits exactly over these lines */
+  .page-about .m-menu { --m-x-top: calc(var(--head-mid) - 18px); }
+  @media (max-width: 380px) {
+    .page-about { --logo-h: 58px; --head-mid: 39px; }
+  }
+  .page-about .m-menu-btn span { background: var(--about-cream); }
+
+  .about__stage {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "hello"
+      "intro"
+      "comp"
+      "boxes";
+    justify-items: center;
+    max-width: 470px;               /* large phones keep the same proportions */
+    padding: 18px 20px 36px;
+  }
+  .about__stage > *,
+  .about__left > * { --m: calc(100cqw / 350); }
+  .about__heading { font-size: clamp(12px, calc(13 * var(--m)), 14px); }
+  .about__lines { display: none; }
+
+  /* ---- Greeting and introduction, centred ---- */
+  .about__hello { grid-area: hello; width: min(70vw, 290px); }
+  .about__intro {
+    grid-area: intro;
+    max-width: 320px;
+    margin-top: 6px;
+    font-size: clamp(13px, 3.5vw, 14.5px);
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+
+  /* ---- The illustration: the desktop composition turned portrait.
+     Every piece shares one grid cell and is placed in 350-unit
+     coordinates (left/top margins), so the group scales as one.
+     Character in the middle, What I do up to her right, Outside of
+     design at her left, Tools down to her right. ---- */
+  .about__me,
+  .about__what,
+  .about__outside,
+  .about__tools,
+  .about__lines-m {
+    grid-area: comp;
+    justify-self: start;
+    align-self: start;
+  }
+  .about__what {
+    width: calc(262 * var(--m));
+    margin: calc(-2 * var(--m)) 0 0 calc(54 * var(--m));
+  }
+  .about__heading--what {
+    display: flex;
+    justify-content: center;
+    margin: calc(10 * var(--m) + 13px) 0 calc(-22 * var(--m) - 13px);   /* arch tucked close over the artwork (the artwork stays put) */
+  }
+  .about__heading--what svg { width: calc(300em / 22); margin: 0; }
+
+  .about__me {
+    width: calc(136 * var(--m));
+    margin: calc(230 * var(--m)) 0 0 calc(107 * var(--m));
+  }
+  .about__me img { width: 100%; height: auto; }
+
+  .about__outside {
+    display: block;
+    width: calc(138 * var(--m));
+    margin: calc(395 * var(--m)) 0 0 calc(-8 * var(--m));
+    text-align: left;
+  }
+  .about__heading--outside { margin: 0; line-height: 1.45; }
+  .about__pills { gap: 6px; margin-top: 8px; }
+  .about__pills li {
+    align-items: flex-start;
+    font-size: clamp(12px, calc(12.5 * var(--m)), 13.5px);
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .about__pills li::before { margin-top: 0.12em; }
+
+  .about__tools {
+    width: calc(206 * var(--m));
+    margin: calc(560 * var(--m)) 0 0 calc(142 * var(--m));
+  }
+  .about__tool-list {
+    display: flex;
+    flex-wrap: wrap;               /* the width lets exactly three sit on each row */
+    justify-content: center;
+    align-items: center;
+    gap: 0 calc(5 * var(--m));     /* the badges carry their own clear space */
+    width: 100%;
+    margin: calc(2 * var(--m)) 0 0;
+  }
+  .tool { grid-column: auto; margin: calc(-1.5 * var(--m)) 0; }
+  .tool--ai { width: calc(48 * var(--m)); }
+  .tool--ps { width: calc(54.7 * var(--m)); }
+  .tool--id { width: calc(53 * var(--m)); }
+  .tool--lr { width: calc(53.5 * var(--m)); }
+  .tool--pc { width: calc(71.4 * var(--m)); }
+  .tool--cv { width: calc(70.8 * var(--m)); }
+
+  .about__lines-m {
+    display: block;
+    width: calc(350 * var(--m));
+    height: calc(600 * var(--m));
+    overflow: visible;
+    pointer-events: none;
+  }
+  .about__lines-m .about__lines-paths { fill: none; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .about__lines-m .about__lines-dots  { fill: var(--line); }
+
+  /* Narrowest phones: Outside of design has no room at her side, so it
+     drops below the illustration as a centred block (list left-aligned) */
+  @media (max-width: 359.98px) {
+    .about__stage {
+      grid-template-areas:
+        "hello"
+        "intro"
+        "comp"
+        "outside"
+        "boxes";
+    }
+    .about__outside {
+      grid-area: outside;
+      justify-self: center;
+      width: auto;
+      margin: 22px 0 0;
+    }
+    .about__heading--outside { text-align: center; }
+    .about__pills { width: max-content; margin: 8px auto 0; }
+    .about__pills li { white-space: nowrap; }
+    .about__lines-m .lm-out { display: none; }
+  }
+
+  /* ---- Skills and How I work: the same panels as live text ---- */
+  .about__boxes { display: none; }
+  .about__boxes-m {
+    grid-area: boxes;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 26px;
+    text-align: left;
+  }
+  .mbox {
+    position: relative;
+    padding: 20px 26px 22px 28px;   /* clear of the slanted left edges */
+  }
+  .mbox > :not(.mbox__shape) { position: relative; }
+  .mbox__shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mbox__shape path { stroke-width: 2; }
+  .mbox--skills .mbox__shape path { fill: #4A3157; stroke: #BBA8F3; }
+  .mbox--how    .mbox__shape path { fill: #F4CAD7; stroke: var(--about-plum); }
+
+  .mbox__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 9px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(11.5px, 3.3vw, 13px);
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .mbox__head::after {   /* the thin rule after the heading, as on desktop (stays inside the panel) */
+    content: "";
+    flex: 1;
+    min-width: 12px;
+    max-width: 100%;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .mbox--skills { color: var(--about-cream); }
+  .mbox--how    { color: var(--about-plum); }
+  .mbox--how { padding-right: 30px; }               /* its right side leans in at the top */
+
+  .mbox__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(12.5px, 3.4vw, 14px);
+    line-height: 1.3;
+  }
+  /* The desktop panel's cream check boxes */
+  .mbox__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+  }
+  .mbox__list li::before {
+    content: "";
+    flex: none;
+    width: 1.2em;
+    height: 1.05em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -3 42 38'%3E%3Cg fill='none' stroke='%23F8EDE6' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='27' height='27' rx='4'/%3E%3Cpath d='M9 16 l8 9 21 -25'/%3E%3C/g%3E%3C/svg%3E") left center / contain no-repeat;
+  }
+  .mbox__text {
+    margin: 0;
+    font-size: clamp(12.5px, 3.4vw, 14px);
+    line-height: 1.45;
+  }
+}

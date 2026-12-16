@@ -279,6 +279,22 @@ a { color: inherit; }
    RESPONSIVE
    ========================================================== */
 
+@media (max-width: 640px) {
+  :root { --logo-h: 50px; }   /* rocket is wider than tall */
+  .topbar { flex-wrap: wrap; row-gap: 6px; gap: 10px; }
+  .nav__links a { font-size: 16px; padding: 0.2em 0.4em; }
+  .social { gap: 8px; }
+  .social svg { width: 24px; height: 24px; }
+
+  .projects { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Very narrow phones: keep logo, nav and icons on one line */
+@media (max-width: 380px) {
+  :root { --logo-h: 44px; }
+  .nav__links a { font-size: 15px; }
+}
+
 /* ==========================================================
    MOBILE WORK PAGE (640px and narrower)
    Matches the mobile homepage: the small plum logo top-left, a plum
@@ -286,35 +302,38 @@ a { color: inherit; }
    (css/m-menu.css), then straight into one column of squares with the
    homepage's margins, spacing and cream, whose labels fade in as each
    reaches the middle of the screen (js/main.js).
+   Every rule is scoped to .page-work: About, Contact and the project
+   pages share this stylesheet and keep the header above (About's
+   phone header is in css/about.css).
    ========================================================== */
 @media (max-width: 640px) {
-  :root {
+  .page-work {
     --logo-h: 54px;      /* the centred logo */
     --head-mid: 36.5px;  /* the logo's and menu button's middle, from the top */
     --head-h: 79px;      /* where the first project starts */
   }
-  body { background: #F8EDE6; }   /* the homepage's cream */
+  body.page-work { background: #F8EDE6; }   /* the homepage's cream */
 
   /* ---- Header: the logo centred on the screen, the menu button in the
      top-right corner (taken out of the row so it can't push the logo
      off-centre), level with the logo's middle ---- */
-  .topbar {
+  .page-work .topbar {
     position: relative;
     justify-content: center;
     padding: calc(var(--head-mid) - var(--logo-h) / 2) 20px 0;
   }
-  .topbar .nav,
-  .topbar .social { display: none; }
-  .logo {
+  .page-work .topbar .nav,
+  .page-work .topbar .social { display: none; }
+  .page-work .logo {
     top: 0;
     left: calc(var(--logo-h) * -0.017);   /* the drawing starts a hair in from the image's left edge: centre the drawing itself */
   }
-  .m-menu-btn {
+  .page-work .m-menu-btn {
     position: absolute;
     top: calc(var(--head-mid) - 18px);
     right: 9px;                   /* the lines end on the gallery's right edge */
   }
-  .m-menu-btn span { background: #451138; }   /* the logo's plum */
+  .page-work .m-menu-btn span { background: #451138; }   /* the logo's plum */
   /* the menu's X sits exactly over these lines */
   .page-work .m-menu {
     --m-x-top: calc(var(--head-mid) - 18px);
@@ -322,7 +341,7 @@ a { color: inherit; }
   }
 
   /* ---- Projects: one column of squares, as on the homepage ---- */
-  .projects {
+  .page-work .projects {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     /* the header keeps its height: the first project starts at --head-h */
@@ -331,7 +350,7 @@ a { color: inherit; }
 
   /* Labels fade in and rise slightly as a project reaches the middle of
      the screen, and fade out as it moves on (same as the homepage) */
-  .tile__label {
+  .page-work .tile__label {
     bottom: 14px;
     max-width: calc(100% - 28px);
     padding: 0.42em 0.8em 0.46em;
@@ -343,8 +362,8 @@ a { color: inherit; }
     width: max-content;
     transition: opacity 380ms ease, transform 380ms ease;
   }
-  .labels-on-scroll .tile__label { opacity: 0; transform: translate(-50%, 12px); }
-  .labels-on-scroll .tile.is-active .tile__label { opacity: 1; transform: translate(-50%, 0); }
+  .labels-on-scroll .page-work .tile__label { opacity: 0; transform: translate(-50%, 12px); }
+  .labels-on-scroll .page-work .tile.is-active .tile__label { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---- Back-to-top: the homepage's size and place ---- */
   .page-work .to-top {
@@ -358,12 +377,12 @@ a { color: inherit; }
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .tile__label { transition: none; }
-  .labels-on-scroll .tile__label,
-  .labels-on-scroll .tile.is-active .tile__label { transform: translateX(-50%); transition: opacity 150ms linear; }
+  .page-work .tile__label { transition: none; }
+  .labels-on-scroll .page-work .tile__label,
+  .labels-on-scroll .page-work .tile.is-active .tile__label { transform: translateX(-50%); transition: opacity 150ms linear; }
 }
 
 /* Very narrow phones: a slightly smaller logo */
 @media (max-width: 380px) {
-  :root { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
+  .page-work { --logo-h: 48px; --head-mid: 34px; --head-h: 74px; }
 }

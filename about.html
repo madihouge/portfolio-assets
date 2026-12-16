@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="css/fonts.css">
   <!-- Shared header, cream background and nav hover (same as the Work page) -->
   <link rel="stylesheet" href="css/work.css">
+  <!-- Phone menu (shared with the homepage and Work) -->
+  <link rel="stylesheet" href="css/m-menu.css">
   <link rel="stylesheet" href="css/about.css">
   <!-- Back-to-top button (shared by every page) -->
   <link rel="stylesheet" href="css/back-to-top.css">
@@ -24,7 +26,7 @@
 
   <!-- =========================================================
        HEADER: logo (links home), navigation, social icons
-       Same as the Work page.
+       Same as the Work page (phones: just a menu button, like the homepage).
        ========================================================= -->
   <header class="topbar">
     <a class="logo" href="index.html" aria-label="Madi Houge — home">
@@ -52,7 +54,70 @@
         </a>
       </li>
     </ul>
+
+    <!-- Phones only: menu button in the top-right corner; it opens the
+         full-screen menu just after the header (#m-menu) -->
+    <button class="m-menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+  <!-- Phones only: the full-screen menu opened by the button in the
+       header (the same menu as the homepage's; styles: css/m-menu.css) -->
+  <div class="m-menu" id="m-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <!-- tints for the stars below (the same as the hero's) -->
+    <svg class="m-menu__filters" aria-hidden="true" focusable="false">
+      <filter id="m-star-cream" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#F7EDE2"/><feComposite in2="a" operator="in"/></filter>
+      <filter id="m-star-white" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#FFFFFF"/><feComposite in2="a" operator="in"/></filter>
+      <filter id="m-star-butter" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="1.12" intercept="-0.11"/></feComponentTransfer><feFlood flood-color="#F5D78E"/><feComposite in2="a" operator="in"/></filter>
+    </svg>
+    <div class="m-menu__sky" aria-hidden="true">
+      <img class="m-menu__dot" style="--x:9%; --y:5%; --s:5px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:31%; --y:9%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:64%; --y:4%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:88%; --y:15%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:18%; --y:24%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:79%; --y:28%; --s:5px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:6%; --y:44%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:95%; --y:50%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:13%; --y:68%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:30%; --y:89%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:68%; --y:93%; --s:5px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:91%; --y:79%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:52%; --y:17%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:45%; --y:84%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:22%; --y:55%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__dot" style="--x:85%; --y:63%; --s:4px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/white-dot.svg" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:15%; --y:14%; --s:20px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--butter" style="--x:86%; --y:8%; --s:15px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:92%; --y:40%; --s:14px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--butter" style="--x:7%; --y:85%; --s:18px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--cream" style="--x:80%; --y:87%; --s:21px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+      <img class="m-menu__star m-menu__star--white" style="--x:25%; --y:38%; --s:11px" src="https://raw.githubusercontent.com/madihouge/portfolio-assets/main/home/home/star.png" alt="">
+    </div>
+    <button class="m-menu__close" type="button" aria-label="Close menu"><span></span><span></span></button>
+    <nav class="m-menu__inner" aria-label="Main">
+      <a class="m-menu__logo" href="index.html" aria-label="Madi Houge — home">
+        <img src="global/web/pencil-girl-sky.png" width="495" height="384" alt="">
+      </a>
+      <ul class="m-menu__links">
+        <li><a href="work.html">work</a></li>
+        <li><a href="about.html" aria-current="page">about</a></li>
+        <li><a href="contact.html">contact</a></li>
+      </ul>
+      <ul class="m-menu__social">
+        <li>
+          <a href="#" data-social="instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle class="fill" cx="17.4" cy="6.6" r="1.15"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-social="linkedin" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M8 10.6v6.4M8 7.3v.2M11.6 17v-6.4m0 2.9c0-1.7 1.1-3 2.6-3s2.3 1.1 2.3 2.8V17"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 
   <!-- =========================================================
        ABOUT
@@ -70,6 +135,7 @@
         </h1>
         <p class="about__intro">Graphic designer based in Arizona, creating thoughtful and personality-driven design through branding, packaging, and illustration.</p>
 
+        <div class="about__outside">
         <h2 class="about__heading about__heading--outside">Outside of design</h2>
         <ul class="about__pills">
           <li>Hiking</li>
@@ -77,6 +143,7 @@
           <li>Drawing &amp; painting</li>
           <li>Spending time outdoors</li>
         </ul>
+        </div>
       </section>
 
       <!-- Center: the character -->
@@ -128,6 +195,47 @@
         <circle cx="996.4" cy="70.6" r="5.5"/>
         </g>
       </svg>
+
+
+      <!-- Phones only: the same short connector lines, redrawn for the
+           portrait arrangement (350-unit frame, like the layout) -->
+      <svg class="about__lines-m" viewBox="0 0 350 600" aria-hidden="true" focusable="false">
+        <g class="about__lines-paths">
+          <path d="M237 314 C263 307 287 268 292 217"/>
+          <path class="lm-out" d="M90 428 C108 430 122 439 132 454"/>
+          <path d="M322 554 C314 516 282 492 246 488"/>
+        </g>
+        <g class="about__lines-dots">
+          <circle cx="237" cy="314" r="3.4"/>
+          <circle cx="292" cy="217" r="3.4"/>
+          <circle class="lm-out" cx="90" cy="428" r="3.4"/>
+          <circle class="lm-out" cx="132" cy="454" r="3.4"/>
+          <circle cx="322" cy="554" r="3.4"/>
+          <circle cx="246" cy="488" r="3.4"/>
+        </g>
+      </svg>
+      <!-- Phones only: the same two panels as live text, laid out for a
+           narrow screen (skills in one column). The panel shapes are
+           redrawn for these proportions; the stretch keeps lines even. -->
+      <div class="about__boxes-m">
+        <section class="mbox mbox--skills">
+          <svg class="mbox__shape" viewBox="0 0 350 240" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 26 4 Q 15 4 13 15 L 4 218 Q 3 236 16 236 L 335 234 Q 346 234 346 223 L 347 24 Q 347 12 335 12 Z" vector-effect="non-scaling-stroke"/></svg>
+          <h2 class="mbox__head">Skills &amp; expertise</h2>
+          <ul class="mbox__list">
+            <li>Brand identity &amp; visual systems</li>
+            <li>Packaging &amp; product design</li>
+            <li>Custom illustration</li>
+            <li>Creative direction</li>
+            <li>Print &amp; digital design</li>
+            <li>Layout &amp; production</li>
+          </ul>
+        </section>
+        <section class="mbox mbox--how">
+          <svg class="mbox__shape" viewBox="0 0 350 190" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 24 11 Q 13 11 12 23 L 4 170 Q 3 186 17 186 L 333 186 Q 347 186 345 172 L 330 18 Q 328 6 316 7 Z" vector-effect="non-scaling-stroke"/></svg>
+          <h2 class="mbox__head">How I work</h2>
+          <p class="mbox__text">I take a thoughtful, detail-driven approach to design, blending creativity and strategy to create cohesive, engaging, and purposeful designs that connect with people and bring brands to life.</p>
+        </section>
+      </div>
 
       <!-- Bottom: skills and how I work -->
       <div class="about__boxes">
