@@ -1,50 +1,64 @@
 /* Custom cursors: a sunshine-yellow arrow and pointing hand. Both are
    40px squares (the artwork is 34px at its longest side) with the click
-   point on the arrow tip / index fingertip. */
+   point on the arrow tip / index fingertip.
 
-/* Regular cursor: the arrow (also over the enlarged gallery photo) */
-html,
-.lightbox__img {
-  cursor: url("../global/web/cursor-arrow-yellow.png") 3 3, auto;
-  cursor: -webkit-image-set(url("../global/web/cursor-arrow-yellow.png") 1x, url("../global/web/cursor-arrow-yellow@2x.png") 2x) 3 3, auto;
-  cursor: image-set(url("../global/web/cursor-arrow-yellow.png") 1x, url("../global/web/cursor-arrow-yellow@2x.png") 2x) 3 3, auto;
+   Desktop only: these apply when the main pointer is a mouse or
+   trackpad (it can hover and point precisely). Touch screens of any
+   size (phones, tablets) keep the system's own behaviour instead, so
+   no custom arrow or hand ever appears or lingers after a tap. */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Regular cursor: the arrow (also over the enlarged gallery photo) */
+  html,
+  .lightbox__img {
+    cursor: url("../global/web/cursor-arrow-yellow.png") 3 3, auto;
+    cursor: -webkit-image-set(url("../global/web/cursor-arrow-yellow.png") 1x, url("../global/web/cursor-arrow-yellow@2x.png") 2x) 3 3, auto;
+    cursor: image-set(url("../global/web/cursor-arrow-yellow.png") 1x, url("../global/web/cursor-arrow-yellow@2x.png") 2x) 3 3, auto;
+  }
+
+  /* Standard text cursor wherever text can be typed or selected */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  textarea,
+  [contenteditable],
+  input:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]) { cursor: text; }
+
+  /* Clickable cursor: the pointing hand, on everything that can be clicked
+     (links, buttons, project photos that open the gallery, the gallery
+     backdrop that closes it) */
+  a[href],
+  a[href] *,
+  button:not(:disabled),
+  button:not(:disabled) *,
+  [role="button"],
+  summary,
+  select,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  .project .panel img,
+  .lightbox {
+    cursor: url("../global/web/cursor-hand-yellow.png") 13 2, pointer;
+    cursor: -webkit-image-set(url("../global/web/cursor-hand-yellow.png") 1x, url("../global/web/cursor-hand-yellow@2x.png") 2x) 13 2, pointer;
+    cursor: image-set(url("../global/web/cursor-hand-yellow.png") 1x, url("../global/web/cursor-hand-yellow@2x.png") 2x) 13 2, pointer;
+  }
 }
 
-/* Standard text cursor wherever text can be typed or selected */
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-li,
-dt,
-dd,
-blockquote,
-figcaption,
-textarea,
-[contenteditable],
-input:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]) { cursor: text; }
-
-/* Clickable cursor: the pointing hand, on everything that can be clicked
-   (links, buttons, project photos that open the gallery, the gallery
-   backdrop that closes it) */
-a[href],
-a[href] *,
-button:not(:disabled),
-button:not(:disabled) *,
-[role="button"],
-summary,
-select,
-input[type="submit"],
-input[type="button"],
-input[type="reset"],
-input[type="checkbox"],
-input[type="radio"],
-.project .panel img,
-.lightbox {
-  cursor: url("../global/web/cursor-hand-yellow.png") 13 2, pointer;
-  cursor: -webkit-image-set(url("../global/web/cursor-hand-yellow.png") 1x, url("../global/web/cursor-hand-yellow@2x.png") 2x) 13 2, pointer;
-  cursor: image-set(url("../global/web/cursor-hand-yellow.png") 1x, url("../global/web/cursor-hand-yellow@2x.png") 2x) 13 2, pointer;
+/* Touch screens: the system's own pointer everywhere (this also covers
+   the gallery's zoom cursors set in project.css) */
+@media (hover: none), (pointer: coarse) {
+  html,
+  html * { cursor: auto !important; }
 }
