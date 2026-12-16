@@ -382,13 +382,13 @@ body.page-contact {
     --m-x-right: 9px;
   }
 
-  /* ---- Lettering about 10% smaller; intro closer, with wider margins ---- */
+  /* ---- Lettering about 10% smaller ---- */
   .contact__stage { padding-top: 18px; }
   .contact__hello { width: min(396px, 70.2%); }
-  .contact__intro {
-    margin-top: 18px;
-    padding: 0 18px;
-  }
+  /* No intro sentence on phones: Madi and the form sit just under the
+     lettering (desktop and tablet keep the sentence) */
+  .contact__intro { display: none; }
+  .contact__form { margin-top: 12px; }   /* comfortable room under the lettering */
 
   /* ---- Slightly thinner cream outlines: 1.5px instead of 2px (a 1px
      border plus a half-pixel inner edge, since browsers round borders
