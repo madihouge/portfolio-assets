@@ -1,5 +1,6 @@
 /* ==========================================================
-   Phone menu (640px and narrower), shared by the homepage and Work.
+   Phone and tablet menu (1024px and narrower, plus touch tablets up
+   to 1366px), shared by every page.
    A three-line button opens a full-screen plum menu: the
    illustrated logo, the nav links and the social icons in one
    centred group, over the homepage's white dots and stars.
@@ -10,7 +11,7 @@
 .m-menu-btn,
 .m-menu { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
   /* ---- Menu button: three lines, no ring ---- */
   .m-menu-btn {
     display: flex;
@@ -182,7 +183,18 @@
   .m-menu__logo:focus-visible { box-shadow: 0 0 0 2px var(--m-focus); }
 }
 
-@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+/* Tablets: the logo and links a little larger, and a cream X to match
+   the menu button's cream lines (phones keep the lavender X) */
+@media (min-width: 641px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .m-menu__logo img { width: 154px; }          /* 15% larger than the phone's 134px */
+  .m-menu__links a { font-size: 39.6px; }      /* 10% larger than the phone's 36px */
+  .m-menu__close span { background: var(--m-cream); }
+  .m-menu__close:focus-visible span { background: var(--m-focus); }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce),
+       (max-width: 1366px) and (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
   .m-menu-btn span,
   .m-menu,
   .m-menu__inner { transition: none; }

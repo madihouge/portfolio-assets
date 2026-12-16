@@ -383,3 +383,36 @@ a { color: inherit; }
 @media (max-width: 380px) {
   .page-work { --logo-h: 52px; --head-mid: 40px; --head-h: 79px; }
 }
+
+/* ==========================================================
+   TABLET HEADER (iPad and similar, portrait and landscape):
+   Work, About, Contact and the project pages
+   641–1024px wide, plus touch tablets up to 1366px wide (desktop
+   mice at 1025px+ keep the desktop header; phones keep theirs).
+   The logo stays where it is, top-left; the navigation and social
+   icons move into the phone's full-screen menu (css/m-menu.css),
+   opened by the same menu button in the top-right corner, level with
+   the logo's middle and the same distance from the edge.
+   ========================================================== */
+@media (min-width: 641px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .topbar {
+    --btn-top: calc(clamp(10px, 0.9vw, 15px) + clamp(4px, 0.7vw, 12px) + var(--logo-h) / 2 - 18px);
+    position: relative;
+  }
+  .topbar .nav,
+  .topbar .social { display: none; }
+  .m-menu-btn {
+    position: absolute;
+    top: var(--btn-top);
+    right: calc(var(--side) - 11px);   /* the lines end --side from the edge, as the logo starts */
+  }
+  .m-menu-btn span { background: var(--plum); }
+  .page-about .m-menu-btn span   { background: var(--about-cream); }
+  .page-contact .m-menu-btn span { background: var(--contact-cream); }
+  /* the menu's X sits exactly over the lines (body: outranks m-menu.css) */
+  body .m-menu {
+    --m-x-top: calc(clamp(10px, 0.9vw, 15px) + clamp(4px, 0.7vw, 12px) + var(--logo-h) / 2 - 18px);
+    --m-x-right: calc(var(--side) - 11px);
+  }
+}

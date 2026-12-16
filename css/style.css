@@ -520,3 +520,111 @@ a { color: inherit; }
 @media (hover: none) and (pointer: coarse) {
   html, html * { cursor: auto !important; }
 }
+
+/* ==========================================================
+   TABLET HOMEPAGE (iPad and similar, portrait and landscape)
+   641–1024px wide, plus touch tablets up to 1366px wide (so
+   desktop mice at 1025px+ keep the desktop layout). Phones
+   (640px and narrower) and desktop are unchanged.
+   ========================================================== */
+
+/* ---- Both orientations ---- */
+@media (min-width: 641px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  /* the phone's menu button replaces the navigation and social icons
+     (they're in the full-screen menu): cream lines in the top-right
+     corner of the sky, 24px from the top and right edges */
+  .hero__bar {
+    left: auto;
+    height: auto;
+  }
+  .hero__bar .nav,
+  .hero__bar .social { display: none; }
+  .m-menu-btn {
+    position: absolute;
+    top: 14px;          /* the lines start 10px into the button */
+    right: 13px;        /* and end 11px before its right edge */
+  }
+  .m-menu-btn span { background: var(--cream); }
+  .page-home .m-menu { --m-x-top: 14px; --m-x-right: 13px; }   /* the X sits over the lines */
+
+  /* labels always on, a touch larger */
+  .project__label {
+    bottom: 16px;
+    max-width: calc(100% - 28px);
+    font-size: 15px;
+    width: max-content;
+    white-space: normal;        /* a long name wraps rather than being cut off */
+    text-wrap: balance;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* back-to-top: between the phone and desktop sizes, hidden over the hero */
+  .page-home .to-top {
+    width: 48px;
+    height: 48px;
+    right: 20px;
+    bottom: 20px;
+    transition: transform 250ms ease, opacity 250ms ease, visibility 250ms;
+  }
+  .page-home.to-top-away .to-top { opacity: 0; visibility: hidden; }
+}
+
+/* Touch tablets: no hover-only effects (a tap would leave them stuck on) */
+@media (min-width: 641px) and (max-width: 1366px) and (hover: none) {
+  .to-top:hover { transform: none; }
+}
+
+/* ---- Portrait: the hero zoomed in a little and given more sky,
+   intro set larger, projects two to a row ---- */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  /* the screen shows reference x 105 to 1585: the whole composition,
+     with just the outermost tips of the sky decorations at the edges */
+  .hero { --u: calc(100cqw / 1480); padding-top: 2px; }   /* the composition sits 24px higher than with the old navigation row */
+  .hh { overflow-x: clip; }
+  .hh__stage {
+    width: calc(1665 * var(--u));
+    margin-left: calc(-105 * var(--u));
+  }
+
+  .intro { padding: 30px 40px 0; }
+  .intro__text {
+    font-size: clamp(19px, 2.4vw, 24px);
+    line-height: 1.55;
+    padding-bottom: 4px;
+    max-width: 31em;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+  .intro__line { display: inline; }
+  .intro__arrow { font-size: 1.32em; }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 26px 24px 24px;
+  }
+}
+
+/* ---- Landscape: the desktop hero as is, intro set larger,
+   projects three to a row (the last row starts on the left) ---- */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  /* the whole composition sits 22px higher: less empty sky above the lettering */
+  .hh__stage { margin-top: -22px; }
+
+  .intro { padding-top: 26px; }
+  .intro__text {
+    font-size: max(calc(var(--size-script) * 100vw / 1665), 19px);
+    padding-bottom: 4px;
+  }
+  .intro__arrow { font-size: max(calc(31.9 * 100vw / 1665), 25.8px); }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 24px 20px 20px;
+  }
+}

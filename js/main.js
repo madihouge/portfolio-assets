@@ -9,7 +9,7 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
   });
 });
 
-/* Phones: menu button in the top-right corner (homepage and Work; styles
+/* Phones and tablets: menu button in the top-right corner (every page; styles
    in css/m-menu.css). Opens a full-screen menu that fades in; closes with
    its X, Escape, or when a link is chosen. Keyboard focus stays inside
    while it's open. */
@@ -64,9 +64,9 @@ document.querySelectorAll('a[href="#"]').forEach(function (link) {
     }
     shut(true);
   });
-  // close it if the screen grows past the phone layout, or the page is
-  // shown again from the back/forward cache
-  var phone = window.matchMedia('(max-width: 640px)');
+  // close it if the screen grows past the phone/tablet layout, or the page
+  // is shown again from the back/forward cache
+  var phone = window.matchMedia('(max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse)');
   phone.addEventListener('change', function () { if (!phone.matches) shut(true); });
   window.addEventListener('pageshow', function () { shut(true); });
 })();
