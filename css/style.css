@@ -17,10 +17,22 @@
 
   /* Fonts: see css/fonts.css */
 
-  /* Gallery */
-  --gallery-gap: max(calc(9 * 100vw / 1665), 8px);
+  /* Fluid sizes: each is one formula of the screen width, so nothing
+     jumps as the window is resized. The intro text runs through the
+     approved sizes: 14.5px on a 390px phone, 19px on a 768px iPad, and
+     the desktop reference size (23.5px at 1665px, then in step with the
+     page). Never under 14px. */
+  --intro-f: max(14px, min(9.86px + 1.19vw, 15.15px + 0.5017vw), 1.4114vw);
+  /* the intro sits this much lower under the hero; the same amount is
+     taken from the space above the projects, so they don't move
+     (about 6.5px on a phone, 8.5px on an iPad, 10.5px at 1665px) */
+  --intro-shift: calc(0.45 * var(--intro-f));
+
+  /* Gallery: gaps and side margins ease from the phone's (12px, 20px) to
+     the desktop's nearly edge-to-edge ones (9px and 12px at 1665px) */
+  --gallery-gap: max(8px, calc(9 * 100vw / 1665), clamp(8px, 24px - 1.25vw, 12px));
   --gallery-radius: 16px;
-  --gallery-margin: max(calc(12 * 100vw / 1665), 8px);   /* nearly edge to edge */
+  --gallery-margin: max(8px, calc(12 * 100vw / 1665), clamp(8px, 31px - 1.8vw, 20px));
   --gold: #FFC336;          /* project labels (from star.png)  */
   --hover-fade: 250ms;      /* thumbnail crossfade             */
 }
@@ -61,7 +73,17 @@ a { color: inherit; }
    ========================================================== */
 
 .hero {
-  --u: calc(100cqw / 1665);
+  /* --u: one reference pixel. The desktop shows the whole 1665px-wide
+     composition; narrower screens zoom in a little so the lettering stays
+     large: a 768px iPad shows 1480 reference pixels across; phones up to
+     500px show 1263, just the lettering and its flourishes with a slim
+     margin, so the artwork is as large as it can be without being cut.
+     Between those it changes smoothly (straight-line steps through
+     those points), never in jumps. */
+  --u: max(100cqw / 1665,
+           min(100cqw / 1263,
+               max(0.2016px + 0.0389cqw,
+                   min(0.1069px + 0.05365cqw, 0.2306px + 0.03754cqw))));
   position: relative;
   background: var(--plum);
   container-type: inline-size;   /* enables cqw units */
@@ -77,13 +99,19 @@ a { color: inherit; }
   height: max(calc(92 * var(--u)), 44px);
 }
 
-.hh { position: relative; }
+.hh { position: relative; overflow-x: clip; }
 
 .hh__filters { position: absolute; width: 0; height: 0; }
 
 /* Burgundy section: 598px tall at 1665px; the cream page starts below it */
 .hh__stage {
   position: relative;
+  /* the full composition, moved left so the zoomed-in view stays centred
+     on it (136 reference px on phones, 105 at 768px, none from 1024px) */
+  width: calc(1665 * var(--u));
+  margin-left: calc(-1 * max(0px,
+                              min(10.81cqw, 84px - 6cqw, 218px - 21.29cqw),
+                              min(7.127cqw, 218px - 21.29cqw)));
   height: calc(598 * var(--u));
   overflow-x: clip;             /* nothing spills sideways */
   overflow-y: visible;          /* the pencil may rest just past the bottom edge */
@@ -134,6 +162,14 @@ a { color: inherit; }
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
+}
+
+/* Extra stars and dots in the strip the desktop navigation uses; they
+   appear only with the menu button (tablets and phones), so the starry
+   sky runs evenly to the top of the screen */
+.hh__more { display: none !important; }
+@media (max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .hh__more { display: block !important; }
 }
 
 /* Solid butter-yellow dots (in place of the smallest yellow stars) */
@@ -267,7 +303,11 @@ a { color: inherit; }
 .intro {
   position: relative;
   background: var(--cream);
-  padding: max(calc(36 * 100vw / 1665), 20px) 20px 0;   /* breathing room below the pencil: text starts ~640px from the top at 1665px */
+  /* breathing room below the pencil (text starts ~640px from the top at
+     1665px); grows with the text on mid-sized screens, so the girl's
+     shoes never touch it */
+  padding: max(16px, calc(36 * 100vw / 1665), min(calc(2.2 * var(--intro-f) - 16px), 30px))
+           clamp(16px, 4.1vw, 20px) 0;
   text-align: center;
 }
 
@@ -276,18 +316,28 @@ a { color: inherit; }
   font-family: var(--font-script);
   font-weight: var(--weight-script);
   font-style: var(--style-script);
-  font-size: max(calc(var(--size-script) * 100vw / 1665), 15.8px);
+  font-size: var(--intro-f);
+  padding-top: var(--intro-shift);
   letter-spacing: var(--tracking-script);
-  --lh: max(calc(1.22 * max(calc(29 * 100vw / 1665), 16px)), 1.5em);   /* comfortable gap between the two lines */
-  line-height: var(--lh);
+  line-height: max(1.5em, calc(1.22 * 29 * 100vw / 1665));   /* comfortable gap between the lines */
   padding-bottom: max(calc(0.15 * max(calc(29 * 100vw / 1665), 16px)), 10px);   /* room between the intro and the project thumbnails */
   color: var(--intro-ink);
+  /* narrower screens: one flowing paragraph, evenly wrapped */
+  max-width: min(31em, 78vw);
+  margin: 0 auto;
+  text-wrap: balance;
 }
 
-.intro__line { display: block; }
+.intro__line { display: inline; }
+
+/* wide screens: the two sentences on two lines, as in the reference */
+@media (min-width: 1140px) {
+  .intro__text { max-width: none; text-wrap: wrap; }
+  .intro__line { display: block; }
+}
 
 .intro__arrow {
-  font-size: max(calc(31.9 * 100vw / 1665), 17.6px);   /* arrow scales with the intro text */
+  font-size: max(1.357em, calc(31.9 * 100vw / 1665));   /* arrow scales with the intro text */
   font-style: normal;
   display: inline-block;
   margin-left: 0.26em;          /* sits close to "work." so it reads as part of the sentence */
@@ -309,9 +359,11 @@ a { color: inherit; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);   /* phones: one column (two and three below) */
   gap: var(--gallery-gap);
-  padding: max(calc(36 * 100vw / 1665), 16px) var(--gallery-margin) var(--gallery-margin);   /* grid starts ~738px at 1665px */
+  /* the space above the grid follows the intro text size (36px at 1665px) */
+  padding: calc(max(calc(36 * 100vw / 1665), calc(1.53 * var(--intro-f))) - var(--intro-shift))
+           var(--gallery-margin) var(--gallery-margin);
   scroll-margin-top: 0;
 }
 
@@ -361,7 +413,7 @@ a { color: inherit; }
   color: var(--plum-dark);
   font-family: var(--font-label);
   font-weight: var(--weight-label);
-  font-size: clamp(13px, 1.05vw, 16px);
+  font-size: clamp(14px, 12px + 0.25vw, 16px);
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
@@ -403,8 +455,14 @@ a { color: inherit; }
   .project__label { transition: none; }
 }
 
-/* Desktop: three squares per row, edge to edge, aligned to the same columns */
-@media (min-width: 1025px) {
+/* Columns by width: two squares per row from 480px (large phones, small
+   windows), three from 900px (iPads in landscape, laptops, desktop),
+   edge to edge and aligned to the same columns; the last row starts on
+   the left. iPads held upright keep two (TABLET, below). */
+@media (min-width: 480px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -444,42 +502,65 @@ a { color: inherit; }
 
   /* ---- Hero: the desktop composition, unchanged, zoomed so the
      lettering spans most of the screen (as in "home mobile .png"):
-     the screen shows reference x 98 to 1473, so only empty sky at the
+     up to 500px the screen shows reference x 136 to 1399, so only sky at the
      far left and right runs off the edges. It starts right at the top
      of the screen, so its starry sky runs behind the menu button. ---- */
-  .hero { --u: calc(100cqw / 1375); }
-  .hh { overflow-x: clip; }
+  /* (the hero's zoom, the intro and the gallery are sized by the fluid
+     rules above, so they carry on smoothly from the larger screens) */
+  .hh__stage { margin-top: 2px; }   /* the sky above is the hero's own */
+
+  /* The lettering centred on the screen: the view is centred on it
+     (reference x 844), easing back to the tablet's view by 640px */
   .hh__stage {
-    width: calc(1665 * var(--u));
-    margin-left: calc(-98 * var(--u));
-    margin-top: 2px;     /* 20px higher than before; the sky above is the hero's own */
+    margin-left: calc(-1 * max(0px, min(16.83cqw, 222.05px - 27.57cqw)));
   }
 
-  /* ---- Introduction ---- */
-  .intro { padding: 16px 16px 0; }
-  .intro__text {
-    font-size: 14.5px;
-    line-height: 1.5;
-    padding-bottom: 0;
-    max-width: 302px;
-    margin: 0 auto;
-    text-wrap: pretty;
-  }
-  .intro__line { display: inline; }
+  /* The lettering and its pink flourishes 8% smaller, drawn in towards
+     the lettering's centre (844, 326), so there's even space on both
+     sides; the girl, pencil, clouds and stars keep their size and place */
+  .hh__letters,
+  .hh-pink,
+  .hh-butter {
+    --ls: 0.92;
+    scale: var(--ls);
+    translate: calc((1 - var(--ls)) * (844 - var(--l) - var(--ox)) * var(--u) + (var(--mx, 0) + var(--gx, 0)) * var(--u))
+               calc((1 - var(--ls)) * (326 - var(--t) - var(--oy)) * var(--u) + (var(--gy, 0) - 35) * var(--u));
+  }   /* (and the group raised 35 reference px: less empty sky above it) */
+
+  /* the girl and pencil a little to the right, centred under the lettering */
+  .hh__girl { translate: calc(36 * var(--u)) 0; }
+  /* the outer left squiggle drawn in a little, so it keeps its
+     desktop place beside the M without running to the screen edge */
+  .hh-tear-left { --mx: 50; }
+  /* "Madi" about 5px lower and "Houge" about 5px to the right (16
+     reference px), each with its own flourishes */
+  .hh-g-madi  { --gy: 16; }
+  .hh-g-houge { --gx: 16; }
+  /* the white star kept in the middle of the g's loop (the loop moved
+     with the lettering above); same size and colour */
+  .hh-star-loop { translate: calc(-15 * var(--u)) calc(-44 * var(--u)); }
+  /* the star right of the "e" moved in, so it isn't cut by the edge */
+  .hh-star-edge { translate: calc(-90 * var(--u)) 0; }
+
+  /* ---- Introduction: the arrow sits centred under the text ---- */
   .intro__arrow {
     display: block;
     width: max-content;
     margin: 4px auto 0;
-    font-size: 19px;
   }
   .intro__arrow img { margin: -0.4em -0.55em; }
 
-  /* ---- Projects: one column, large squares ---- */
-  .gallery {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 10px 20px 20px;
-  }
+  /* the intro sits 12px lower, clear of the hero; the arrow moves with
+     it, and the space between the arrow and the first project is less */
+  /* (half the shift here: the arrow already sits close to the photos) */
+  /* about 12px of clear space between her shoes and the first line; the
+     arrow and the projects move up with the text */
+  .intro__text { padding-top: calc(4px + 0.5 * var(--intro-shift) - clamp(3px, 1.43vw - 3.14px, 6px)); padding-bottom: 0; }
+  .gallery { padding-top: calc(1.53 * var(--intro-f) - 6px - 0.5 * var(--intro-shift)); }
+
+  /* Happy Trails: the photo moved a little to the left inside its
+     square, so the water bottle on the right is in the frame */
+  .project[href$="happy-trails.html"] .project__img { object-position: 74% 50%; }
 
   /* Labels fade in and rise slightly as a project reaches the middle of
      the screen (js/main.js), and fade out as it moves on */
@@ -548,11 +629,10 @@ a { color: inherit; }
   .m-menu-btn span { background: var(--cream); }
   .page-home .m-menu { --m-x-top: 14px; --m-x-right: 13px; }   /* the X sits over the lines */
 
-  /* labels always on, a touch larger */
+  /* labels always on */
   .project__label {
     bottom: 16px;
     max-width: calc(100% - 28px);
-    font-size: 15px;
     width: max-content;
     white-space: normal;        /* a long name wraps rather than being cut off */
     text-wrap: balance;
@@ -576,55 +656,18 @@ a { color: inherit; }
   .to-top:hover { transform: none; }
 }
 
-/* ---- Portrait: the hero zoomed in a little and given more sky,
-   intro set larger, projects two to a row ---- */
-@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait),
-       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
-  /* the screen shows reference x 105 to 1585: the whole composition,
-     with just the outermost tips of the sky decorations at the edges */
-  .hero { --u: calc(100cqw / 1480); padding-top: 2px; }   /* the composition sits 24px higher than with the old navigation row */
-  .hh { overflow-x: clip; }
-  .hh__stage {
-    width: calc(1665 * var(--u));
-    margin-left: calc(-105 * var(--u));
-  }
-
-  .intro { padding: 30px 40px 0; }
-  .intro__text {
-    font-size: clamp(19px, 2.4vw, 24px);
-    line-height: 1.55;
-    padding-bottom: 4px;
-    max-width: 31em;
-    margin: 0 auto;
-    text-wrap: balance;
-  }
-  .intro__line { display: inline; }
-  .intro__arrow { font-size: 1.32em; }
-
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding: 26px 24px 24px;
-  }
+/* ---- The hero sits just under the top edge (no navigation row above
+   it); iPads in landscape move it 22px higher still: less empty sky
+   above the lettering. Sizes come from the fluid rules above. ---- */
+@media (min-width: 641px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .hh__stage { margin-top: 2px; }
+}
+@media (min-width: 641px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .hh__stage { margin-top: -22px; }
 }
 
-/* ---- Landscape: the desktop hero as is, intro set larger,
-   projects three to a row (the last row starts on the left) ---- */
-@media (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
-       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  /* the whole composition sits 22px higher: less empty sky above the lettering */
-  .hh__stage { margin-top: -22px; }
-
-  .intro { padding-top: 26px; }
-  .intro__text {
-    font-size: max(calc(var(--size-script) * 100vw / 1665), 19px);
-    padding-bottom: 4px;
-  }
-  .intro__arrow { font-size: max(calc(31.9 * 100vw / 1665), 25.8px); }
-
-  .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    padding: 24px 20px 20px;
-  }
+/* ---- iPads held upright: projects two to a row ---- */
+@media (min-width: 641px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
