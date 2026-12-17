@@ -505,6 +505,11 @@ body.page-about { background: var(--about-plum); }
     margin-top: 26px;
     text-align: left;
   }
+}
+
+/* The two panels as live text (phones and tablets): every size is fixed,
+   so the text never shrinks with the screen. */
+@media (max-width: 1099.98px) {
   .mbox {
     position: relative;
     padding: 20px 26px 22px 28px;   /* clear of the slanted left edges */
@@ -701,13 +706,15 @@ body.page-about { background: var(--about-plum); }
     --bw: min(100vw - 2 * var(--pad), 1080 * var(--u));   /* each box's width */
     --x: 0px;   /* the desktop's height-based spacing is replaced by --sx */
     /* the screen height left over (if any) once everything is in place:
-       30% above the composition, 20% before the boxes, the rest below */
-    --sx: max(0px, var(--avail) - 780.6 * var(--u) - var(--bw) * 0.691702);
+       35% above the composition, 25% before the boxes, the rest below */
+    --sx: max(0px, var(--avail) - 780.6 * var(--u) - 380px);
   }
   .about { overflow-x: clip; }
   .about__stage {
-    height: calc(702 * var(--u) + var(--sx) * 0.2 + var(--bw) * 0.691702 + 51.4 * var(--u));
-    margin-top: calc(27.2 * var(--u) + var(--sx) * 0.3);
+    display: flow-root;   /* the boxes' top margin stays inside */
+    height: auto;
+    padding-bottom: calc(37.4 * var(--u));
+    margin-top: calc(27.2 * var(--u) + var(--sx) * 0.35);
     margin-left: calc(var(--pad) - var(--l) * var(--u));
   }
 
@@ -726,14 +733,36 @@ body.page-about { background: var(--about-plum); }
   .about__heading--what,
   .about__heading--tools { transform: scale(var(--b)); transform-origin: 50% 50%; }
 
-  /* Skills and How I work, one above the other, centred under the composition */
-  .about__boxes {
-    left: calc((var(--l) + 1418) / 2 * var(--u) - var(--bw) / 2);
-    top: calc(702 * var(--u) + var(--sx) * 0.2);   /* 30 units clear of the composition */
+  /* Skills and How I work under the composition, staggered: Skills on
+     the left, How I work just below it on the right, each 75% of the
+     width of the composition above (whose outer edges they share). They
+     are the same panels in live text at fixed sizes (the desktop's drawn
+     boxes would shrink their text with the screen). */
+  .about__boxes { display: none; }
+  .page-about .about__boxes-m {
+    position: relative;
+    display: flex;
     flex-direction: column;
+    gap: 10px;
+    width: calc((1418 - var(--l)) * var(--u));
+    margin: calc(702 * var(--u) + var(--sx) * 0.25) 0 0 calc(var(--l) * var(--u));   /* 30 units clear of the composition */
+    text-align: left;
   }
-  .about__box--skills,
-  .about__box--how { width: var(--bw); }
+  .mbox { width: 75%; }
+  .mbox--skills { align-self: flex-start; }
+  .mbox--how    { align-self: flex-end; }
+}
+
+/* ...and from 800px wide, where the Skills panel is wide enough, its
+   checklist in the desktop box's two columns (three items each) */
+@media (min-width: 800px) and (max-width: 1099.98px) and (orientation: portrait),
+       (min-width: 800px) and (max-width: 879.98px) {
+  .mbox--skills .mbox__list {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: 6px 28px;
+  }
 }
 
 /* Narrower tablets (720–899px): the text 10% larger. The two left
