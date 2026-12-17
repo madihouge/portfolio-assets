@@ -115,10 +115,14 @@ body.page-about { background: var(--about-plum); }
 }
 
 /* ==========================================================
-   DESKTOP (1100px and up): the reference composition
+   DESKTOP (1100px and up): the reference composition.
+   iPads in landscape use it too, scaled to the screen: 641–1024px
+   wide in landscape, plus touch tablets up to 1099px in landscape.
    ========================================================== */
 
-@media (min-width: 1100px) {
+@media (min-width: 1100px),
+       (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
+       (min-width: 1025px) and (max-width: 1099.98px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
   .about__stage {
     position: relative;
     width: calc(1536 * var(--u));
@@ -216,10 +220,14 @@ body.page-about { background: var(--about-plum); }
 }
 
 /* ==========================================================
-   TABLET + MOBILE (below 1100px): one centred column
+   TABLET PORTRAIT + MOBILE (below 1100px, except iPads in
+   landscape, above): one centred column
    ========================================================== */
 
-@media (max-width: 1099.98px) {
+@media (max-width: 640px),
+       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait),
+       (min-width: 1025px) and (max-width: 1099.98px) and (hover: hover),
+       (min-width: 1025px) and (max-width: 1099.98px) and (pointer: fine) {
   .about__stage {
     display: flex;
     flex-direction: column;
@@ -279,7 +287,8 @@ body.page-about { background: var(--about-plum); }
 
 /* Phone-only pieces: hidden everywhere else */
 .about__boxes-m,
-.about__lines-m { display: none; }
+.about__lines-m,
+.about__lines-mt { display: none; }
 .about__outside { display: contents; }   /* a plain group except on phones */
 
 /* ==========================================================
@@ -321,7 +330,12 @@ body.page-about { background: var(--about-plum); }
   @media (max-width: 380px) {
     .page-about { --logo-h: 52px; --head-mid: 40px; --head-h: 73px; }
   }
+}
 
+/* The phone layout itself. iPad portrait uses it too, scaled up as a
+   whole (see the end of this file); the iPad keeps its own header. */
+@media (max-width: 640px),
+       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
   .about__stage {
     container-type: inline-size;
     display: grid;
@@ -530,4 +544,81 @@ body.page-about { background: var(--about-plum); }
     font-size: clamp(12.5px, 3.4vw, 14px);
     line-height: 1.45;
   }
+}
+
+/* ==========================================================
+   iPAD PORTRAIT (641–1099px wide, portrait): the phone layout above,
+   sized as on a 390px-wide phone x 1.6 of the screen width ratio
+   (--m = one unit, 0.8 x screen width / 390), in a wide content area
+   (93% of the screen). The phone's 350-unit illustration frame sits in
+   the middle of it (--o = its left edge); Outside of design reaches
+   further left and Tools I use a little further right into the extra
+   room, with their connector lines redrawn to suit (about.html,
+   .about__lines-mt). The intro and the two panels use the full width.
+   ========================================================== */
+@media (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
+  .about__stage {
+    max-width: none;
+    /* 12px and 36px on a 390px phone x 0.8, top and bottom; 3.5% sides */
+    padding: 2.4615% 3.5% 7.3846%;
+  }
+  /* content = 93% of the width; one unit = 0.8 x width / 390 */
+  .about__stage > *,
+  .about__left > *,
+  .about__boxes-m * {
+    --m: calc(100cqw / 453.375);
+    --k: var(--m);
+    --o: calc(51.6875 * var(--m));    /* the 350-unit frame, centred */
+  }
+
+  .about__heading { font-size: calc(13 * var(--k)); }
+  .about__hello { width: calc(273 * var(--k)); }
+  .about__intro {
+    max-width: calc(440 * var(--k));
+    margin-top: calc(6 * var(--k));
+    font-size: calc(13.65 * var(--k));
+  }
+
+  /* the illustration: the phone frame, centred (character in the middle) */
+  .about__what { margin-left: calc(var(--o) + 54 * var(--m)); }
+  .about__heading--what { margin: calc(23 * var(--k)) 0 calc(-35 * var(--k)); }
+  .about__me { margin-left: calc(var(--o) + 107 * var(--m)); }
+  .about__outside {
+    width: calc(184 * var(--m));      /* each interest on one line */
+    margin-left: calc(var(--o) - 50 * var(--m));
+  }
+  .about__tools { margin-left: calc(var(--o) + 160 * var(--m)); }   /* 18 units right of the phone */
+
+  .about__pills { gap: calc(6 * var(--k)); margin-top: calc(8 * var(--k)); }
+  .about__pills li { font-size: calc(12.5 * var(--k)); }
+
+  /* the iPad's connector lines in place of the phone's */
+  .about__lines-m { display: none; }
+  .about__lines-mt {
+    display: block;
+    grid-area: comp;
+    justify-self: start;
+    align-self: start;
+    width: calc(350 * var(--m));
+    height: calc(600 * var(--m));
+    margin-left: var(--o);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .about__lines-mt .about__lines-paths { fill: none; stroke: var(--line); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+  .about__lines-mt .about__lines-paths path { vector-effect: non-scaling-stroke; }
+  .about__lines-mt .about__lines-dots { fill: var(--line); }
+
+  .about__boxes-m { gap: calc(12 * var(--k)); margin-top: calc(18 * var(--k)); }
+  .mbox { padding: calc(20 * var(--k)) calc(26 * var(--k)) calc(22 * var(--k)) calc(28 * var(--k)); }
+  .mbox--how { padding-right: calc(30 * var(--k)); }
+  .mbox__shape path { stroke-width: calc(2 * var(--k)); }
+  .mbox__head {
+    gap: calc(10 * var(--k));
+    margin-bottom: calc(9 * var(--k));
+    font-size: calc(12.87 * var(--k));
+  }
+  .mbox__head::after { min-width: calc(12 * var(--k)); height: calc(1.5 * var(--k)); border-radius: calc(1 * var(--k)); }
+  .mbox__list { gap: calc(6 * var(--k)); font-size: calc(13.26 * var(--k)); }
+  .mbox__text { font-size: calc(13.26 * var(--k)); }
 }
