@@ -164,8 +164,10 @@
   .info > * { max-width: 62ch; }   /* phones; tablets set their own below */
 }
 
-/* Phones: one column, every photo at its own proportions */
-@media (max-width: 640px) {
+/* Phones (480px and narrower): one column, every photo at its own
+   proportions. Wider screens, from large phones up, keep each row's
+   photos side by side, so tall photos never fill a whole screen. */
+@media (max-width: 480px) {
   .row--pair,
   .row--trio,
   .row--custom { grid-template-columns: minmax(0, 1fr); }
@@ -179,6 +181,29 @@
   .panel--card { aspect-ratio: auto; }
 
   .panel img { position: static; height: auto; }
+}
+
+/* Large phones and small tablets held upright (481–640px): rows of two
+   keep their desktop arrangement; rows of three become two photos side
+   by side (widths in proportion to their shapes, so both are the same
+   height and nothing is cropped) with the third across the full width
+   beneath, so no photo is shrunk to a thumbnail or blown up to a screen. */
+@media (min-width: 481px) and (max-width: 640px) {
+  .panel--hat      { --ar: 1.2 / 1; }
+  .panel--stickers { --ar: 1448 / 1086; }
+  .panel--patch    { --ar: 1 / 1; }
+  .row:has(> :nth-child(3)) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .row:has(> :nth-child(3)) > .panel {
+    flex-grow: calc(var(--ar));
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    aspect-ratio: var(--ar);
+  }
+  .row:has(> :nth-child(3)) > .panel:nth-child(3) { flex-basis: 100%; }
 }
 
 /* ==========================================================
