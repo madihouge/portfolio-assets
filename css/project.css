@@ -153,13 +153,15 @@
    RESPONSIVE
    ========================================================== */
 
-/* Narrower screens: info box above the full collection photo, so the photo
-   isn't trimmed and the text isn't cramped */
-@media (max-width: 1199px) {
+/* Tablets and phones (the same breakpoint as the menu button: up to
+   1024px, and touch screens up to 1366px): the information box above
+   the full collection photo, so the photo isn't trimmed and the text
+   isn't cramped. Wider screens keep the desktop layout above. */
+@media (max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
   .row--intro { grid-template-columns: minmax(0, 1fr); }
   .row--intro .panel--hero { min-height: 0; aspect-ratio: var(--hero-ar, 1535 / 1024); }
   .info { max-width: none; }
-  .info > * { max-width: 62ch; }
+  .info > * { max-width: 62ch; }   /* phones; tablets set their own below */
 }
 
 /* Phones: one column, every photo at its own proportions */
@@ -331,47 +333,42 @@
 }
 
 /* ==========================================================
-   TABLET INFORMATION BOX (iPad and similar), every project page
-   641–1024px wide, plus touch tablets up to 1199px, where the box
-   sits above the collection photo (desktop mice at 1025px+ keep the
-   desktop box; touch tablets wider than 1199px keep it beside the
-   photo, as on desktop). Wording, colours, photos and corners are unchanged.
+   TABLET INFORMATION BOX, every project page: tablet mode (641–1024px,
+   and touch screens up to 1366px), where the box sits above the
+   collection photo. One fixed type size (the desktop's smallest, 14px),
+   so the text never shrinks with the screen; it wraps and the box takes
+   the height it needs. Wording, colours, photos and corners unchanged.
    ========================================================== */
 
-/* Portrait: the same stacked layout and type size, with the text
-   using more of the box's width (still a comfortable line length) */
-@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait),
-       (min-width: 1025px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
-  .info { padding: 26px 30px 28px; }
+/* Narrower tablets: one column of text, at a comfortable line length */
+@media (min-width: 641px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .info {
+    font-size: 14px;
+    padding: 26px 30px 28px;
+  }
   .info > * { max-width: 86ch; }
 }
 
-/* Landscape: the desktop layout, as is: the information box beside the
-   full collection photo (one third / two thirds), with the desktop's
-   type sizes, spacing, padding and paragraph widths, scaled to the
-   screen width exactly as on desktop. This undoes the narrower-screen
-   rules above (box over the photo, 62ch lines). */
-@media (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
-       (min-width: 1025px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  .row--intro { grid-template-columns: minmax(0, 33fr) minmax(0, 67fr); }
-  .row--intro .panel--hero {
-    /* at least the photo's own height at this width (its own proportions,
-       e.g. Hue & You's 2:1), so it is only trimmed if the text is taller */
-    min-height: calc((100vw - 2 * var(--p-margin) - var(--p-gap)) * 0.67 / (var(--hero-ar, 1535 / 1024)));
-    aspect-ratio: auto;
+/* Wider tablets (760px and up): the box is too wide for one column, so
+   the title, category and description sit on the left and the details
+   (category / Madi Houge, Project Deliverables) on the right, level
+   with the description: the box is filled, with no empty half. */
+@media (min-width: 760px) and (max-width: 1024px),
+       (min-width: 1025px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    column-gap: clamp(36px, 4.5vw, 60px);
+    align-items: start;
+    padding: 28px 36px 30px;
   }
-  .info > * { max-width: none; }
-
-  /* a more compact box, so the photo beside it is cropped less: body
-     text about 10% smaller, tighter paragraph spacing and padding
-     (title, category and headings keep their sizes) */
-  .info { padding: 18px 20px 20px; }
-  .info__body { margin-top: 0.9em; }
-  .info__body p,
-  .info__meta dd { font-size: 0.9em; line-height: 1.5; }
-  .info__body p { margin-bottom: 0.6em; }
+  .info > * { grid-column: 1; max-width: none; }
+  .info__meta {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 1.25em;          /* level with the description's first line */
+  }
   .info__body p:last-child { margin-bottom: 0; }
-  .info__meta { margin-top: 0.95em; }
-  .info__meta div + div { margin-top: 0.6em; }
+  .info__body { max-width: 76ch; }   /* lines no longer than on the narrower tablets */
 }
-
