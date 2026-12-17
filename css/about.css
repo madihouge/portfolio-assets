@@ -116,13 +116,13 @@ body.page-about { background: var(--about-plum); }
 
 /* ==========================================================
    DESKTOP (1100px and up): the reference composition.
-   Every landscape screen from 641px wide uses it too (iPads in
-   landscape, and browser windows of any width), scaled to the screen,
-   so it never drops to the stacked layout as a window widens.
+   Tablets from 720px wide (either way up) use it too, adjusted to
+   the width (see TABLETS at the end of this file). Only narrower
+   screens, where it would become too small to read, use the
+   stacked phone layout.
    ========================================================== */
 
-@media (min-width: 1100px),
-       (min-width: 641px) and (max-width: 1099.98px) and (orientation: landscape) {
+@media (min-width: 720px) {
   /* Sizing by both width and height. The composition needs 946 units of
      height under the header (--avail is the screen height left under it).
      - Scale (--u): never smaller than before (the width, up to 1680px);
@@ -248,12 +248,11 @@ body.page-about { background: var(--about-plum); }
 }
 
 /* ==========================================================
-   TABLET PORTRAIT + MOBILE (phones, and portrait screens below
-   1100px): one centred column (overridden below by the phone layout)
+   PHONES AND NARROW SCREENS (below 720px): one centred column
+   (overridden below by the phone layout)
    ========================================================== */
 
-@media (max-width: 640px),
-       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
+@media (max-width: 719.98px) {
   .about__stage {
     display: flex;
     flex-direction: column;
@@ -358,10 +357,9 @@ body.page-about { background: var(--about-plum); }
   }
 }
 
-/* The phone layout itself. iPad portrait uses it too, scaled up as a
-   whole (see the end of this file); the iPad keeps its own header. */
-@media (max-width: 640px),
-       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
+/* The phone layout itself. Screens 641–719px wide use it too, scaled
+   up as a whole (see below); they keep their own header. */
+@media (max-width: 719.98px) {
   .about__stage {
     container-type: inline-size;
     display: grid;
@@ -573,7 +571,8 @@ body.page-about { background: var(--about-plum); }
 }
 
 /* ==========================================================
-   iPAD PORTRAIT (641–1099px wide, portrait): the phone layout above,
+   NARROW SCREENS 641–719px WIDE (between phones and tablets): the
+   phone layout above,
    sized as on a 390px-wide phone x 1.6 of the screen width ratio
    (--m = one unit, 0.8 x screen width / 390), in a wide content area
    (93% of the screen). The phone's 350-unit illustration frame sits in
@@ -582,11 +581,18 @@ body.page-about { background: var(--about-plum); }
    room, with their connector lines redrawn to suit (about.html,
    .about__lines-mt). The intro and the two panels use the full width.
    ========================================================== */
-@media (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
+@media (min-width: 641px) and (max-width: 719.98px) {
   .about__stage {
+    /* 12px and 36px on a 390px phone x 0.8, top and bottom. The content
+       is 93% of the screen's width (iPads held upright); on shorter,
+       wider screens (landscape) it grows no wider than the screen's
+       height allows (one unit at most 1/480 of the height, never under
+       1.3px), so it keeps comfortable proportions and the page simply
+       scrolls. Centred. */
     max-width: none;
-    /* 12px and 36px on a 390px phone x 0.8, top and bottom; 3.5% sides */
-    padding: 2.4615% 3.5% 7.3846%;
+    width: min(93%, calc(453.375 * max(100vh / 480, 1.3px)));
+    margin: 0 auto;
+    padding: 2.4615vw 0 7.3846vw;
   }
   /* content = 93% of the width; one unit = 0.8 x width / 390 */
   .about__stage > *,
@@ -647,4 +653,96 @@ body.page-about { background: var(--about-plum); }
   .mbox__head::after { min-width: calc(12 * var(--k)); height: calc(1.5 * var(--k)); border-radius: calc(1 * var(--k)); }
   .mbox__list { gap: calc(6 * var(--k)); font-size: calc(13.26 * var(--k)); }
   .mbox__text { font-size: calc(13.26 * var(--k)); }
+}
+
+/* ==========================================================
+   TABLETS (720–1099px wide): the desktop composition, not the
+   phone layout. This is independent of the header, which changes
+   to the menu button at its own breakpoint. The arrangement, the
+   connector lines and the two boxes are the desktop's; only the
+   scale, the outer margins and (on narrower screens) the text size
+   respond to the width. Below 720px the phone layout takes over.
+   ========================================================== */
+
+/* Landscape 880–1099px: the whole desktop stage, boxes side by side.
+   Its empty outer margins are trimmed: its content (x 70 to 1466 of
+   the 1536-unit reference) fills the screen less 16px each side at
+   880px, easing back to the desktop's own scale by 1100px, so nothing
+   jumps there. */
+@media (min-width: 880px) and (max-width: 1099.98px) and (orientation: landscape) {
+  .page-about {
+    --u: calc((100vw - 32px) / 1396 - (100vw - 880px) * 0.00022226);
+  }
+  .about { overflow-x: clip; }
+  .about__stage { margin-left: calc((100% - 1536 * var(--u)) / 2); }
+}
+
+/* Upright tablets (720–1099px) and narrower landscape screens
+   (720–879px): the same composition, scaled to the width (its top part,
+   x 92 to 1418, fills the screen less a small margin), with the two
+   boxes one above the other underneath, centred, so a tall screen is
+   filled rather than left empty below (any height still spare is
+   shared out above and between, as on the desktop). Below 900px the introduction,
+   Outside of design and the section headings are 10% larger (--b) so
+   they stay readable; the introduction grows leftwards from its top
+   right corner, so it keeps its place beside the character, and the
+   two lines on the left are re-aimed to meet it. */
+@media (min-width: 720px) and (max-width: 1099.98px) and (orientation: portrait),
+       (min-width: 720px) and (max-width: 879.98px) {
+  .page-about {
+    --b: 1;                                   /* text enlargement */
+    --pad: clamp(14px, 2.6vw, 28px);          /* the screen margin each side */
+    --l: calc(588 - 496 * var(--b));          /* the composition's left edge (units) */
+    --u: calc((100vw - 2 * var(--pad)) / (1418 - var(--l)));
+    --bw: min(100vw - 2 * var(--pad), 1080 * var(--u));   /* each box's width */
+    --x: 0px;   /* the desktop's height-based spacing is replaced by --sx */
+    /* the screen height left over (if any) once everything is in place:
+       30% above the composition, 20% before the boxes, the rest below */
+    --sx: max(0px, var(--avail) - 780.6 * var(--u) - var(--bw) * 0.691702);
+  }
+  .about { overflow-x: clip; }
+  .about__stage {
+    height: calc(702 * var(--u) + var(--sx) * 0.2 + var(--bw) * 0.691702 + 51.4 * var(--u));
+    margin-top: calc(27.2 * var(--u) + var(--sx) * 0.3);
+    margin-left: calc(var(--pad) - var(--l) * var(--u));
+  }
+
+  /* the text on the left grows from the introduction's top right corner
+     (x 588, y 232.25); Hey, I'm Madi keeps its place above it */
+  .about__hello { transform: translateX(calc(-496 * (var(--b) - 1) * var(--u))); }
+  .about__intro { transform: scale(var(--b)); transform-origin: 100% 0; }
+  .about__heading--outside {
+    transform: scale(var(--b));
+    transform-origin: calc(466 * var(--u)) calc(-188.25 * var(--u));
+  }
+  .about__pills {
+    transform: scale(var(--b));
+    transform-origin: calc(470 * var(--u)) calc(-234.25 * var(--u));
+  }
+  .about__heading--what,
+  .about__heading--tools { transform: scale(var(--b)); transform-origin: 50% 50%; }
+
+  /* Skills and How I work, one above the other, centred under the composition */
+  .about__boxes {
+    left: calc((var(--l) + 1418) / 2 * var(--u) - var(--bw) / 2);
+    top: calc(702 * var(--u) + var(--sx) * 0.2);   /* 30 units clear of the composition */
+    flex-direction: column;
+  }
+  .about__box--skills,
+  .about__box--how { width: var(--bw); }
+}
+
+/* Narrower tablets (720–899px): the text 10% larger. The two left
+   lines keep their ends on the character and are stretched to meet the
+   enlarged text (their stroke keeps its usual weight). */
+@media (min-width: 720px) and (max-width: 899.98px) and (orientation: portrait),
+       (min-width: 720px) and (max-width: 879.98px) {
+  .page-about { --b: 1.1; }
+  .about__lines-paths path:nth-child(-n+2) {
+    transform-box: view-box;
+    vector-effect: non-scaling-stroke;
+    stroke-width: calc(2.4 * var(--u));
+  }
+  .about__lines-paths path:nth-child(1) { transform-origin: 642px 336px; transform: scale(1.0716, 1.5); }
+  .about__lines-paths path:nth-child(2) { transform-origin: 645px 516px; transform: scale(1.0627, 0.7659); }
 }
