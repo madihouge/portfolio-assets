@@ -328,9 +328,9 @@ body.page-about { background: var(--about-plum); }
 @media (max-width: 640px) {
   /* ---- Header: the logo top-left, the cream menu button top-right ---- */
   .page-about {
-    --logo-h: 58px;      /* the top-left logo, as on every phone page */
-    --head-mid: 43px;    /* the logo's and menu button's middle, from the top (14px clear of the top edge) */
-    --head-h: 80px;      /* the header's height */
+    --logo-h: 49px;      /* the top-left logo (15% under the other phone pages' 58px) */
+    --head-mid: 34.5px;  /* the logo's and menu button's middle, from the top (10px clear of the top edge) */
+    --head-h: 63px;      /* the header's height (4px under the logo) */
   }
   .page-about .topbar {
     position: relative;
@@ -352,8 +352,12 @@ body.page-about { background: var(--about-plum); }
     --m-x-top: calc(var(--head-mid) - 18px);
     --m-x-right: 9px;
   }
+  /* the content starts closer under the header, and What I do sits
+     a little closer under the introduction */
+  .page-about .about__stage { padding-top: 8px; }
+  .about__intro { margin-bottom: -8px; }
   @media (max-width: 380px) {
-    .page-about { --logo-h: 52px; --head-mid: 40px; --head-h: 73px; }
+    .page-about { --logo-h: 44px; --head-mid: 32px; --head-h: 58px; }
   }
 }
 
