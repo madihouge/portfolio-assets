@@ -116,18 +116,46 @@ body.page-about { background: var(--about-plum); }
 
 /* ==========================================================
    DESKTOP (1100px and up): the reference composition.
-   iPads in landscape use it too, scaled to the screen: 641–1024px
-   wide in landscape, plus touch tablets up to 1099px in landscape.
+   Every landscape screen from 641px wide uses it too (iPads in
+   landscape, and browser windows of any width), scaled to the screen,
+   so it never drops to the stacked layout as a window widens.
    ========================================================== */
 
 @media (min-width: 1100px),
-       (min-width: 641px) and (max-width: 1024px) and (orientation: landscape),
-       (min-width: 1025px) and (max-width: 1099.98px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+       (min-width: 641px) and (max-width: 1099.98px) and (orientation: landscape) {
+  /* Sizing by both width and height. The composition needs 946 units of
+     height under the header (--avail is the screen height left under it).
+     - Scale (--u): never smaller than before (the width, up to 1680px);
+       where the screen has spare height it grows further, up to the full
+       width, so wide screens fill more of the screen.
+     - Space (--x, what is still left over): shared out so the gaps
+       above and below the content match, with a little more room before
+       the two boxes (--gapx, at most 60 units). Short screens simply
+       scroll. */
+  .page-about {
+    --head: calc(clamp(10px, 0.9vw, 15px) + var(--logo-h) + clamp(8px, 0.6vw, 10px));   /* the header's height */
+    --avail: calc(100vh - var(--head));
+    --u: max(calc(min(100vw, 1680px) / 1536),
+             min(calc(100vw / 1536), calc(var(--avail) / 946)));
+    --x: max(0px, calc(var(--avail) - 946 * var(--u)));
+    --gapx: min(calc(var(--x) * 0.25), calc(60 * var(--u)));
+    /* the space added above: equal visible gaps above and below (the
+       character starts 5 units above the stage's top margin, and the
+       stage keeps 37.4 units under the boxes) */
+    --top: calc((42.4 * var(--u) + var(--x) - var(--gapx)) / 2);
+    /* the part of --top taken from that empty strip under the boxes
+       (at most 21.2 units), so the page is never made longer */
+    --trim: max(0px, calc(var(--top) - var(--x) + var(--gapx)));
+  }
+  @supports (height: 100svh) {
+    .page-about { --avail: calc(100svh - var(--head)); }   /* the screen with its toolbars showing */
+  }
+
   .about__stage {
     position: relative;
     width: calc(1536 * var(--u));
-    height: calc(940 * var(--u));
-    margin: calc(6 * var(--u)) auto 0;
+    height: calc(940 * var(--u) + var(--gapx) - var(--trim));
+    margin: calc(6 * var(--u) + var(--top)) auto 0;
   }
   .about__stage > * { position: absolute; margin: 0; }
   .about { --heading-size: calc(22 * var(--u)); }   /* every section heading */
@@ -196,12 +224,12 @@ body.page-about { background: var(--about-plum); }
   .tool--pc { left: calc(1098 * var(--u)); top: calc(512 * var(--u)); width: calc(153 * var(--u)); }
   .tool--cv { left: calc(1249 * var(--u)); top: calc(492.5 * var(--u)); width: calc(151.8 * var(--u)); }
 
-  /* Connector lines: one SVG over the stage, in its 1536 x 940 coordinates */
+  /* Connector lines: one SVG over the stage, in the stage's own coordinates (top 600 units) */
   .about__lines {
     left: 0;
     top: 0;
     width: 100%;
-    height: 100%;
+    height: calc(600 * var(--u));   /* its 1536 x 600 coordinates: the lines all sit in the top part */
     overflow: visible;
     pointer-events: none;
   }
@@ -211,7 +239,7 @@ body.page-about { background: var(--about-plum); }
   /* Bottom: both boxes the same height, side by side */
   .about__boxes {
     left: calc(70 * var(--u));
-    top: calc(664 * var(--u));
+    top: calc(664 * var(--u) + var(--gapx));
     display: flex;
     gap: calc(14 * var(--u));
   }
@@ -220,14 +248,12 @@ body.page-about { background: var(--about-plum); }
 }
 
 /* ==========================================================
-   TABLET PORTRAIT + MOBILE (below 1100px, except iPads in
-   landscape, above): one centred column
+   TABLET PORTRAIT + MOBILE (phones, and portrait screens below
+   1100px): one centred column (overridden below by the phone layout)
    ========================================================== */
 
 @media (max-width: 640px),
-       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait),
-       (min-width: 1025px) and (max-width: 1099.98px) and (hover: hover),
-       (min-width: 1025px) and (max-width: 1099.98px) and (pointer: fine) {
+       (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
   .about__stage {
     display: flex;
     flex-direction: column;
